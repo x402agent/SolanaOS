@@ -49,9 +49,10 @@ def main():
         run(["lake", "build"], ROOT)
         reports = ROOT / ".lake/verification"
         reports.mkdir(parents=True, exist_ok=True)
-        for source in sorted((ROOT / "SolanaOS").glob("*.lean")):
+        for source in sorted((ROOT / "SolanaOS").rglob("*.lean")):
+            report_name = ".".join(source.relative_to(ROOT).with_suffix("").parts)
             run([sys.executable, "-m", "lean_prover", "verify", str(source),
-                 "--json", str(reports / (source.stem + ".json"))], ROOT, env=env)
+                 "--json", str(reports / (report_name + ".json"))], ROOT, env=env)
     elif args.action == "svm":
         svm = checkout("lean-svm", cache)
         run(["lake", "build", "lean-svm", "Examples.Counter"], svm)

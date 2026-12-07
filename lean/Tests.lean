@@ -58,4 +58,14 @@ def main : IO Unit := do
     SolanaOS.ToolPolicy.trim "\uFEFF" == "")
   check "group insertion order" (SolanaOS.ToolPolicy.expandToolGroups [" a ", "a", "", "group:custom"]
     [("custom", ["a", "b"])] == ["a", "b"])
-  IO.println "31 regression checks passed"
+  let commands := SolanaOS.Commands.create SolanaOS.Commands.builtins
+  check "builtin alias" ((SolanaOS.Commands.get commands "h").map (·.name) == some "help")
+  check "unique command list" ((SolanaOS.Commands.list commands).length == 52)
+  let commands := SolanaOS.Commands.register commands
+    { name := "help", description := "replacement", aliases := ["start"] }
+  check "alias collision replaces existing command" ((SolanaOS.Commands.get commands "start").map
+    (·.description) == some "replacement")
+  check "unregistered old alias remains" ((SolanaOS.Commands.get commands "h").map
+    (·.description) == some "Show the clean command map")
+  check "unknown command absent" ((SolanaOS.Commands.get commands "unknown").isNone)
+  IO.println "36 regression checks passed"

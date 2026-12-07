@@ -16,3 +16,6 @@ lean_exe tests where
 
 lean_exe parity where
   root := `Parity
+
+lean_exe riskOracle where
+  root := `RiskOracle

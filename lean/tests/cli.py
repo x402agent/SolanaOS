@@ -1,5 +1,6 @@
 """Exercise the compiled CLI against a temporary state file."""
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -14,6 +15,12 @@ def run(*args, **kwargs):
 
 assert run("route", "default", "telegram", "123").strip() == "default:telegram:123"
 assert "exited 42" in run("sbpf-demo")
+source = (binary.parents[4] / "pkg/commands/commands.go").read_text().split("func BuiltinDefinitions()")[1]
+definitions = re.findall(r'\{Name: "([^"]*)", Description: "([^"]*)"(?:, Aliases: \[\]string\{([^}]*)\})?\}', source)
+expected = [{"name": name, "description": description, "aliases": re.findall(r'"([^"]*)"', aliases)}
+            for name, description, aliases in definitions]
+assert len(expected) == 52
+assert json.loads(run("commands")) == expected
 with tempfile.TemporaryDirectory(prefix="solanaos-state-") as directory:
     state = Path(directory) / "agent_state.json"
     state.write_text('{"last_channel":"old","last_chat_id":"123"}')

@@ -1,9 +1,9 @@
 name: Lean migration
 on:
   pull_request:
-    paths: ['lean/**', 'pkg/routing/**', 'skills/qedgen/lean_solana/**', '.github/workflows/lean.yml']
+    paths: ['lean/**', 'pkg/routing/**', 'pkg/commands/**', 'skills/qedgen/**', '.github/workflows/lean.yml']
   push:
-    paths: ['lean/**', 'pkg/routing/**', 'skills/qedgen/lean_solana/**', '.github/workflows/lean.yml']
+    paths: ['lean/**', 'pkg/routing/**', 'pkg/commands/**', 'skills/qedgen/**', '.github/workflows/lean.yml']
 permissions:
   contents: read
 jobs:
@@ -22,10 +22,15 @@ jobs:
       - name: Build and regression checks
         working-directory: lean
         run: |
-          lake build solanaosLean tests parity
+          lake build solanaosLean tests parity riskOracle
           lake exe tests
           python3 tests/parity.py
           python3 tests/cli.py
+      - name: Compare Percolator with Rust
+        working-directory: lean
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          RUSTUP_TOOLCHAIN=1.100.1 python3 tests/percolator.py
       - name: Audit with pinned lean-prover
         working-directory: lean
         run: python3 integrations.py verify

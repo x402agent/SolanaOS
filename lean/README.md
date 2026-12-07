@@ -10,12 +10,13 @@ web entry points still run the application; they have not been replaced.
 Install elan and put `~/.elan/bin` on PATH, then from this directory:
 
 ```sh
-lake build solanaosLean tests parity
+lake build solanaosLean tests parity riskOracle
 lake exe solanaosLean
 lake exe solanaosLean route default telegram example-peer
 lake exe tests
 python3 tests/parity.py
 python3 tests/cli.py
+python3 tests/percolator.py
 python3 integrations.py verify
 python3 inventory.py
 ```
@@ -30,7 +31,7 @@ The migration CLI also exposes `state-read`, `state-set-channel`, and
 for migration evaluation; updates atomically replace that path. `sbpf-demo`
 executes a two-instruction modeled program locally.
 
-Local validation: the core build, 31 regression checks, 512 routing differential
+Local validation: the core build, 36 regression checks, 512 routing differential
 cases and the pinned client `lsc` build passed. The first six modules pass the
 pinned `lean-prover` audit without holes. The upstream `lean-svm` compiler build
 was stopped when its Falcon proof compilation consumed most of a 9.7 GiB
@@ -42,12 +43,14 @@ client compiler build is not evidence of a fully operational validator.
 | Source | Lean implementation | Coverage and limits |
 |---|---|---|
 | `pkg/routing/routing.go` | `SolanaOS/Routing.lean` | All exported operations; immutable router updates; channel preservation and empty-router fallback proofs. Regression checks cover first channel wins and ignored peer rules. Go arbitrary invalid UTF-8 byte strings are outside Lean String's domain. |
-| `skills/qedgen/examples/rust/percolator/src/percolator.rs` | `SolanaOS/Percolator.lean` | Checked u128 add/sub/mul, position side, opposite side, positive clamp. Errors replace Rust panics. Signed position inputs assume the source i128 domain. |
+| `skills/qedgen/examples/rust/percolator/src/percolator.rs` | `SolanaOS/Percolator.lean`, `SolanaOS/Percolator/Risk.lean` | Arithmetic helpers plus read-only haircut, released/matured PnL, equity, effective positions, margins, conservation checks, bilateral OI and side-mode gating. Errors replace Rust panics. Inputs assume source word domains; the projected structs are not the complete engine or ABI. |
 | Percolator `src/wide_math.rs` | `SolanaOS/Percolator.lean` | Checked U256 floor/ceiling mul-div with exact intermediate; rejects invalid word inputs and zero denominator. Not the U256 limb implementation or full risk engine. |
 | Bundled QEDGen sBPF semantics | `SolanaOS/SBPFModel.lean` | Fuel-bounded execution wrapper with explicit exhaustion. Preserves bundled model assumptions: no real memory-region protection; not an ELF loader or transaction processor. |
 | `pkg/auth/auth.go` | `SolanaOS/Auth.lean` | Immutable token store and expiry decisions, including equality at expiry. Clock, persistence, mutexes, and OAuth are not migrated. |
 | `pkg/state/state.go` | `SolanaOS/State.lean` | State updates, compatible JSON field names, load/save via temporary-file rename. Single-writer only; host locking, default paths and file modes remain to migrate. Parse errors are explicit. |
 | `src/agents/tool-policy-shared.ts` | `SolanaOS/ToolPolicy.lean` | Default/custom group expansion and allow/deny/ask resolution with ECMAScript whitespace. Tool-name lowercasing/normalization remains pending. |
+
+| `pkg/commands/commands.go` | `SolanaOS/Commands.lean` | Registry lookup, registration, alias collisions, deduplicated listing and all 52 builtin metadata definitions. Handlers use a Lean IO boundary; Go context cancellation and externally mutable definition pointers are not migrated. Listing order is deterministic. |
 
 Authored properties: route channel preservation, empty-router fallback, opposite
 side involution, successful checked-word bound, quotient/remainder decomposition,
@@ -58,7 +61,7 @@ and reported axioms; they do not establish equivalence of compiled binaries.
 
 The additional modules prove token set/get behavior and expiry boundaries,
 independence of channel/chat state updates, and deny/ask precedence. The test
-executable runs 31 regression checks. `migration-inventory.json` accounts for
+executable runs 36 regression checks. `migration-inventory.json` accounts for
 every tracked implementation file by path; partial implementations stay marked
 partial. Regenerate it after new ports. Its file counts are not proof coverage.
 
@@ -111,3 +114,22 @@ separate provenance/license review before copying or modifying them.
 Before retiring any original implementation, require differential evidence,
 failure-path tests, reviewed invariants, and a working replacement entry point.
 The remaining stages are work to do, not a claim of a completed rewrite.
+
+## Second increment: risk and commands
+
+The risk suite passes 713 cases and compiles the bundled Rust library with `rustc` in a temporary
+directory and compares 14 outputs per case against the Lean executable. It
+appends only two visibility shims for private OI/gating methods. Seeded cases
+include equality boundaries, stale epochs, zero multipliers, senior-sum
+overflow, signed equity projection, native u128 intermediate overflow,
+haircuts, corrupt OI and blocked-side errors. Rust panic-style arithmetic errors
+map to Lean error results. Rust 1.100.1 is used in CI; no Cargo dependencies are
+downloaded for this suite. These are differential tests, not equivalence proofs.
+
+The new risk theorems establish bounded haircut numerators, nonnegative net
+equity, and no released positive PnL from a nonpositive local PnL. They do not
+prove engine-wide solvency. `lake exe solanaosLean commands` exposes the command
+metadata; CLI tests compare it with all original Go builtin definitions.
+The new modules pass the pinned verifier without holes; the risk module's
+reported axioms include `propext` and `Quot.sound`. The verifier now recursively
+audits nested modules instead of skipping them.

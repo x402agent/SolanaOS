@@ -3,11 +3,12 @@
   "scope": "entire repository, including bundled implementations and user interfaces",
   "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
   "counts": {
-    "pending": 728,
+    "pending": 727,
     "partial-pure-logic": 1,
+    "partial-registry-and-metadata": 1,
     "ported-with-domain-limits": 1,
     "partial-single-writer": 1,
-    "partial-arithmetic-helpers": 1,
+    "partial-risk-calculations": 1,
     "partial-checked-mul-div": 1,
     "partial-policy-resolution": 1
   },
@@ -954,8 +955,8 @@
     },
     {
       "source": "pkg/commands/commands.go",
-      "status": "pending",
-      "replacement": null
+      "status": "partial-registry-and-metadata",
+      "replacement": "lean/SolanaOS/Commands.lean"
     },
     {
       "source": "pkg/config/config.go",
@@ -2284,8 +2285,8 @@
     },
     {
       "source": "skills/qedgen/examples/rust/percolator/src/percolator.rs",
-      "status": "partial-arithmetic-helpers",
-      "replacement": "lean/SolanaOS/Percolator.lean"
+      "status": "partial-risk-calculations",
+      "replacement": "lean/SolanaOS/Percolator/Risk.lean"
     },
     {
       "source": "skills/qedgen/examples/rust/percolator/src/wide_math.rs",

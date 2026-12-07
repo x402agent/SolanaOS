@@ -12,9 +12,10 @@ PORTS = {
     "pkg/routing/routing.go": ("ported-with-domain-limits", "lean/SolanaOS/Routing.lean"),
     "pkg/auth/auth.go": ("partial-pure-logic", "lean/SolanaOS/Auth.lean"),
     "pkg/state/state.go": ("partial-single-writer", "lean/SolanaOS/State.lean"),
+    "pkg/commands/commands.go": ("partial-registry-and-metadata", "lean/SolanaOS/Commands.lean"),
     "src/agents/tool-policy-shared.ts": ("partial-policy-resolution", "lean/SolanaOS/ToolPolicy.lean"),
     "skills/qedgen/examples/rust/percolator/src/percolator.rs":
-        ("partial-arithmetic-helpers", "lean/SolanaOS/Percolator.lean"),
+        ("partial-risk-calculations", "lean/SolanaOS/Percolator/Risk.lean"),
     "skills/qedgen/examples/rust/percolator/src/wide_math.rs":
         ("partial-checked-mul-div", "lean/SolanaOS/Percolator.lean"),
 }
