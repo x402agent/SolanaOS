@@ -13,12 +13,14 @@ kill_timeout = "30s"
   SOLANA_WALLET_KEY_PATH = "/data/solanaos/wallet/agent-wallet.json"
   SOLANAOS_SOUL_PATH = "/app/SOUL.md"
   SOLANAOS_SKILLS_DIR = "/app/skills"
-  SOLANAOS_FLY_START_DAEMON = "false"
-  SOLANAOS_FLY_START_GATEWAY = "true"
-  SOLANAOS_FLY_GATEWAY_BIND = "0.0.0.0"
+  SOLANAOS_FLY_START_DAEMON = "true"
+  SOLANAOS_DAEMON_FLAGS = "--no-ooda"
+  OODA_MODE = "simulated"
+  SOLANAOS_FLY_START_GATEWAY = "false"
+  SOLANAOS_FLY_GATEWAY_BIND = "127.0.0.1"
   SOLANAOS_FLY_GATEWAY_PORT = "18790"
   GATEWAY_BIND = "public"
-  GATEWAY_AUTH_MODE = "open"
+  GATEWAY_AUTH_MODE = "token"
   GATEWAY_AUTH_ALLOW_TAILSCALE = "false"
   GATEWAY_TAILSCALE_MODE = "off"
 
@@ -31,19 +33,12 @@ kill_timeout = "30s"
   min_machines_running = 1
   processes = ["app"]
 
-# Gateway WebSocket — exposed on port 18790
-[[services]]
-  internal_port = 18790
-  protocol = "tcp"
-
-  [[services.ports]]
-    port = 18790
-    handlers = ["tls"]
-
-  [services.concurrency]
-    type = "connections"
-    hard_limit = 500
-    soft_limit = 250
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
 
 [[vm]]
   size = "shared-cpu-2x"
