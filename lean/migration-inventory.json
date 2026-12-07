@@ -1,0 +1,3686 @@
+{
+  "base_revision": "c9d477f5ae98d39ad279b0a94b927bf971e2e011",
+  "scope": "entire repository, including bundled implementations and user interfaces",
+  "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
+  "counts": {
+    "pending": 728,
+    "partial-pure-logic": 1,
+    "ported-with-domain-limits": 1,
+    "partial-single-writer": 1,
+    "partial-arithmetic-helpers": 1,
+    "partial-checked-mul-div": 1,
+    "partial-policy-resolution": 1
+  },
+  "sources": [
+    {
+      "source": ".agents/skills/honcho-integration/references/bot-frameworks/nanobot/client.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": ".agents/skills/honcho-integration/references/bot-frameworks/nanobot/honcho_tool.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": ".agents/skills/honcho-integration/references/bot-frameworks/nanobot/session.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "WatchApp/ComplicationViews.swift",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "WatchApp/ContentView.swift",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "WatchApp/OpenClawWatchApp.swift",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "WatchApp/WalletState.swift",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "acp_registry/generate.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/config/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/middleware/errorHandler.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/routes/events.routes.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/routes/health.routes.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/routes/trading.routes.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/services/ai-trading.service.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/services/market-scanner.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/services/telegram-notifier.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/types/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-ai-trading-bot-main/src/utils/logger.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/constants/constants.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/constants/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/executor/bloXroute.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/executor/jito.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/executor/legacy.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/bloxutils/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/idl/pump-fun.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/buyToken.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/getBondingCurvePDA.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/getBondingCurveTokenAccountWithRetry.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/getBuyPrice.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/getMarketCapSol.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/getSellPrice.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/isMayhemMode.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/sellToken.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/tokenDataFromBondingCurveTokenAccBuffer.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/pumputils/utils/wait.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/utils/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/utils/logger.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/utils/swapOnlyAmm.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "bots/pumpfun-mayhem-sniper-main/src/utils/utils.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/background.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/PageAgentCore.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/env.d.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/tools/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/utils/autoFixer.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/src/utils/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/core/vite.config.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/mcp/src/hub-bridge.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/mcp/src/index.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/mcp/src/launcher.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-agent/src/PageAgent.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-agent/src/demo.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-agent/src/env.d.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-agent/vite.config.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-agent/vite.iife.config.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/PageController.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/actions.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/dom/dom_tree/index.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/dom/dom_tree/type.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/dom/getPageInfo.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/dom/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/env.d.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/mask/SimulatorMask.module.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/mask/SimulatorMask.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/mask/checkDarkMode.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/mask/cursor.module.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/patches/antd.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/patches/react.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/src/utils/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/page-controller/vite.config.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/popup.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/popup.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/popup.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/assets/assets-uS6DVJHy.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/background.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/chunks/assets-RBZS4ghb.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/chunks/hub-CQbyHzKf.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/chunks/sidepanel-BJaBDcHx.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/content-scripts/content.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/hub.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/main-world.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-agent/sidepanel.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/assets/assets-uS6DVJHy.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/background.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/chunks/assets-RBZS4ghb.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/chunks/hub-CQbyHzKf.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/chunks/sidepanel-BJaBDcHx.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/content-scripts/content.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/hub.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/main-world.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/solanaos-extension/sidepanel.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "chrome-extension/ui/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/gateway-api/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/gateway-api/mobile_api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/gateway-api/mobile_api_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/mawdbot-tui/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/mawdbot/hardware.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/mawdbot/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/solanaos-control-api/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/solanaos-control-api/main_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "db/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "db/schema.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/deploy.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/package.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/console.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/guide.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/guide.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/hardware.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/main.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/docs-site/vite.config.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/pump-official/idl/pump.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/pump-official/idl/pump_amm.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/pump-official/idl/pump_fees.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "docs/run-all-tests.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "drizzle.config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "hardware.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "install.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "internal/hal/hal.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "internal/hal/hal_linux.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "internal/hal/hal_stub.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "mcp-server/src/http.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "mcp-server/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "mcp-server/src/server.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "memory_commands.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/mawdbot-installer/bin/install.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/mawdbot-installer/bin/nanosolana.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/solanaos-installer/bin/install.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/solanaos-installer/bin/solanaos.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/solanaos/bin/install.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "npm/solanaos/bin/solanaos.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/acp/compressor.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/acp/redact.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/acp/server.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/agent.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/channels.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/compressor.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/hooks.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/insights.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/killswitch.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/live_context.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/model_metadata.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/ooda.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/prompt_caching.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/prompts.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/redact.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/runtime_snapshot.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/scratchpad.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/smart_routing.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/title_generator.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agent/toolexec.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agentregistry/handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agentregistry/service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/agentregistry/state.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/api-docs-master 4/consolidation.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/api-docs-master 4/demo/aster-code.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/api-docs-master 4/demo/create-apikey-for-others.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/api-docs-master 4/demo/create-apikey-front.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/futures.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/market.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/trader.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/auth/auth.go",
+      "status": "partial-pure-logic",
+      "replacement": "lean/SolanaOS/Auth.lean"
+    },
+    {
+      "source": "pkg/autoreply/autoreply.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/autoreply/autoreply_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/bitaxe/agent.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/bitaxe/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/bitaxe/pet.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/blockchain/queries.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/browseruse/browseruse.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/browseruse/browseruse_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/browseruse/providers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/bus/bus.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/bluebubbles/bluebubbles.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/channels.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/telegram/api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/telegram/telegram.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/telegram/ui.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/telegram/ui_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/x/x.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/channels/x/x_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/commands/commands.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/config/config.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/config/config_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/config/dotenv.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/config/site.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/config/version.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/constants/constants.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/chat_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/intents_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/openrouter_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/pumpfun_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/status_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/thread_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/tokenmill_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/controllers/trade_controller.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/httpjson/httpjson.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/router.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/router_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/chat_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/config_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/execution_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/jupiter_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/thread_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/services/vision_service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/controlapi/types/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/cron/cron.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/cron/schedule.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/browseruse_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/chart_rug_scope_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/coding_nl.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/cua_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/daemon.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/daemon_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/desktop_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/dreaming_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/e2b_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/github_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/hl_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/hl_stream.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/honcho_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/media_nl.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/pair_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/personality.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/pumpfun_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/remote_control_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/skill_handlers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/twitter_gateway.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/x_commands.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/delegation/delegation.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/devices/devices.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/dreaming/dreaming.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/dreaming/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/e2b/browser_agent.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/e2b/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/e2b/desktop.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/fileutil/fileutil.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/birdeye.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/bridge.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/bridge_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/coding_sessions.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/coding_sessions_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/contracts.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/contracts_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/convex.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/mesh_ipfs.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/remote.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/remote_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/spawn.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/tailscale.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/tailscale_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/gateway/ws.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hardware/adapter.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hardware/modulino.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/health/health.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/health/summary.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/heartbeat/heartbeat.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/honcho/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/honcho/client_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hyperliquid/api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hyperliquid/hl.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hyperliquid/signing.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hyperliquid/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/hyperliquid/ws.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/identity/identity.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/learning.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/review.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/session_search.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/skillforge.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/user_model.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/util.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/anthropic.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/autotune.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/embeddings.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/godmode.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/godmode_pipeline_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/godmode_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/llamacpp.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/mistral_audio.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/openrouter.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/openrouter_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/parseltongue.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/stm.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/xai.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/llm/xai_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/logger/logger.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/mcp/mcp.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/media/media.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/media/pdf.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/epistemological.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/honcho_adapter.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/honcho_vault.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/memory.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/recorder.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/memory/vault.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/migrate/migrate.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/nanobot/auth.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/nanobot/das_api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/nanobot/server.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/nanobot/ui/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/nanobot/wallet_api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/node/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/node/mdns.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/node/state.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/engine.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/jupiter.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/pinata.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/registration_file.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/registry.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/onchain/registry_mainnet.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pinata/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pinata/deploy.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pinata/groups.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pinata/hub.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pinata/mesh.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/providers/providers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pumpfun/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pumpfun/manager.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pumplaunch/service.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/pumplaunch/state.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/research/research.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/research/trajectories.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/routing/routing.go",
+      "status": "ported-with-domain-limits",
+      "replacement": "lean/SolanaOS/Routing.lean"
+    },
+    {
+      "source": "pkg/runtimeenv/runtimeenv.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/seeker/agent.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/seeker/bridge.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/seeker/deploy.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/seeker/ipfs.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/session/session.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/session/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/skills/manager.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/skills/skills.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_pair_list.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_v3.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_ws.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_ws_parse.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/birdeye_ws_subscriptions.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/clients.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/datastream.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/programs.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/rpc.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/solanatracker.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/tracker_swap.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/tx.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/solana/wallet.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/state/state.go",
+      "status": "partial-single-writer",
+      "replacement": "lean/SolanaOS/State.lean"
+    },
+    {
+      "source": "pkg/steel/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/storage/supabase.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/strategy/strategy.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/tailscale/mesh.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/tamagochi/tamagochi.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/tools/tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/trading/engine.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/utils/utils.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/voice/hume.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/voice/twilio.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/voice/voice.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/x402/x402.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/dashboard.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/blocklist.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/convex.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/scanner.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/telegram.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/tweet.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pumpfun-mcp-worker/src/types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "schema.sql",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/agent-registry.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/bitaxe-quickstart.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/build-seeker-apk.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/build-seeker.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/fly-deploy.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/fly-start.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/gateway-spawn.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/install-service.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/launch.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/menubar.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/notebooklm-pack.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/open-seeker-pairing.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/package-macos.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/pump-bonding.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/pump-launch.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/pump-scanner.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/pump_scanner.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/push_pump_to_convex.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/register-scanner-agent.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/release-npm.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/write-connect-bundle.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/api.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/cmd/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/deployer.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/evm.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/local_sandbox.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/local_signer.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/mcp/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/privy.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/vault.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/pump-scanner-cron/scanner_cron.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/pump-scanner-cron/src/worker.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/model-usage/scripts/model_usage.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/model-usage/scripts/test_model_usage.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/nano-banana-pro/scripts/generate_image.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/nano-banana-pro/scripts/test_generate_image.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openai-image-gen/scripts/gen.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openai-image-gen/scripts/test_gen.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openai-whisper-api/scripts/transcribe.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/examples/basic-mcp.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/examples/chat-store.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/actions.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/client.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/logger.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/mcp/utils.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/store/index.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/store/indexeddb-storage.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/store/persist.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/openclaw-claude-code-skill-main/src/store/sync.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/blocklist_filter.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/deploy_pipeline.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/honcho_memory.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/push_to_convex.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/send_telegram.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/send_tweet.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/pumpfun-token-scanner/scripts/watch_pump.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/api.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/asm2lean.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/consolidate.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/main.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/project.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/spec.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/src/validate.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/templates/Main.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/crates/qedgen/templates/lakefile.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/docs/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/docs/qgn_demo.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/docs/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/escrow/migrations/deploy.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/escrow/programs/escrow/src/lib.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/escrow/tests/escrow.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/examples/offsets.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/scripts/run_kani_full_audit.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/src/i128.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/src/percolator.rs",
+      "status": "partial-arithmetic-helpers",
+      "replacement": "lean/SolanaOS/Percolator.lean"
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/src/wide_math.rs",
+      "status": "partial-checked-mul-div",
+      "replacement": "lean/SolanaOS/Percolator.lean"
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/amm_tests.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/common/mod.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/fuzzing.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_arithmetic.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_audit.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_instructions.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_invariants.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_lazy_ak.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_liveness.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_safety.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/proofs_v1131.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/examples/rust/percolator/tests/unit_tests.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/install.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/Account.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/Authority.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/Cpi.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/SBPF.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/SBPF/Execute.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/SBPF/ISA.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/SBPF/Memory.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/SBPF/Tactic.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/State.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/QEDGen/Solana/Valid.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/lakefile.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/qedgen/lean_solana/test_lemmas.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/skill-creator/scripts/init_skill.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/skill-creator/scripts/package_skill.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/skill-creator/scripts/quick_validate.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/skill-creator/scripts/test_package_skill.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/skill-creator/scripts/test_quick_validate.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/Account.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/Authority.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/Cpi.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/State.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/Token.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/QEDGen/Solana/Valid.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/lakefile.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/lean_support/test_lemmas.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/api.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/consolidate.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/main.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/project.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/spec.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/src/validate.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/templates/Main.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/crates/qedgen/templates/lakefile.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/docs/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/docs/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/escrow/migrations/deploy.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/escrow/programs/escrow/src/lib.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/escrow/tests/escrow.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/examples/offsets.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/scripts/run_kani_full_audit.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/src/i128.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/src/percolator.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/src/wide_math.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/amm_tests.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/common/mod.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/fuzzing.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_arithmetic.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_audit.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_instructions.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_invariants.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_lazy_ak.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_liveness.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_safety.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/proofs_v1131.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/example/percolator/tests/unit_tests.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/solana-formal-verification/install.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/tmux/scripts/find-sessions.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/tmux/scripts/wait-for-text.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "skills/video-frames/scripts/frame.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/agents/model-catalog.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/agents/tool-display-common.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/agents/tool-policy-shared.ts",
+      "status": "partial-policy-resolution",
+      "replacement": "lean/SolanaOS/ToolPolicy.lean"
+    },
+    {
+      "source": "src/auto-reply/reply/strip-inbound-meta.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/auto-reply/thinking.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/commands/health.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/cron/types-shared.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/gateway/control-ui-contract.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/gateway/device-auth.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/gateway/events.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/gateway/protocol/client-info.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/gateway/protocol/connect-error-details.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/infra/format-time/format-duration.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/infra/format-time/format-relative.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/routing/session-key.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/sessions/session-key-utils.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/chat-envelope.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/config-ui-hints-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/device-auth-store.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/device-auth.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/operator-scope-compat.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/session-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/session-usage-timeseries-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/text/assistant-visible-text.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/usage-aggregates.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/usage-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "start.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/main.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/base.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat/grouped.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat/layout.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat/sidebar.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat/text.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/chat/tool-cards.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/components.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/config.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/layout.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/styles/layout.mobile.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-channels.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-chat.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-defaults.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-events.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-gateway.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-lifecycle.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-polling.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-render.helpers.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-render.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-scroll.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-scroll.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-settings.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-settings.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-tool-stream.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app-view-state.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/app.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/assistant-identity.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat-markdown.browser.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/constants.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/copy-as-markdown.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/grouped-render.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/message-extract.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/message-extract.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/message-normalizer.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/message-normalizer.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/tool-cards.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/tool-helpers.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/chat/tool-helpers.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/components/resizable-divider.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/config-form.browser.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/agents.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/assistant-identity.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/channels.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/channels.types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/chat.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/chat.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/config.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/config/form-utils.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/cron.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/debug.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/devices.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/exec-approval.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/exec-approvals.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/logs.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/memory.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/nodes.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/presence.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/sessions.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/controllers/skills.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/data/moonshot-kimi-k2.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/device-auth.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/device-identity.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/focus-mode.browser.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/format.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/format.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/gateway.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/icons.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/markdown.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/markdown.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/navigation.browser.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/navigation.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/navigation.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/presenter.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/storage.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/theme-transition.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/theme.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/tool-display.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/types/chat-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/ui-types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/uuid.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/uuid.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.discord.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.googlechat.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.imessage.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.nostr-profile-form.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.nostr.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.shared.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.signal.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.slack.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.telegram.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/channels.whatsapp.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/chat.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/chat.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config-form.analyze.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config-form.node.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config-form.render.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config-form.shared.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config-form.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config.browser.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/cron.test.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/cron.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/debug.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/exec-approval.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/gateway-url-confirmation.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/instances.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/logs.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/markdown-sidebar.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/memory.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/nodes.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/overview.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/sessions.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/src/ui/views/skills.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/vite.config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "ui/vitest.config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/backend/gateway_access.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/backend/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/commands.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/android/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/app/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/commands.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/gateway/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/ore-miner/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/commands.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/commands/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/docs-assets/guide.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/docs-assets/main.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/docs-assets/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/docs/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/guide/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/hardware/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/legal/copyright/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/legal/license/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/privacy/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/runtime.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/public/support/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/runtime.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/runtime/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/scripts/sync-docs.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/App.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/JupiterProviders.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/AIChat.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/CompanionStatus.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/OODALoop.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/SetupPage.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/SolanaOSApp.jsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/StrategyControls.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/Terminal.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/components/WalletCard.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/index.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/main.tsx",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/src/types.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/telegram/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/frontend/vite.config.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/android/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/app/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/gateway/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/ore-miner/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/runtime.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/runtime/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/website/telegram/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "workers/agent-wallet/src/index.ts",
+      "status": "pending",
+      "replacement": null
+    }
+  ]
+}

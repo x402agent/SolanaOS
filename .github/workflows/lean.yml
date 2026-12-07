@@ -1,0 +1,31 @@
+name: Lean migration
+on:
+  pull_request:
+    paths: ['lean/**', 'pkg/routing/**', 'skills/qedgen/lean_solana/**', '.github/workflows/lean.yml']
+  push:
+    paths: ['lean/**', 'pkg/routing/**', 'skills/qedgen/lean_solana/**', '.github/workflows/lean.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.7'
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and regression checks
+        working-directory: lean
+        run: |
+          lake build solanaosLean tests parity
+          lake exe tests
+          python3 tests/parity.py
+          python3 tests/cli.py
+      - name: Audit with pinned lean-prover
+        working-directory: lean
+        run: python3 integrations.py verify
