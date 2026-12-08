@@ -83,13 +83,17 @@ def remoteJson (url : String) (headers : List String) (payload : Option Json) (s
   for header in headers do config := config ++ "header = " ++ quoted header ++ "\n"
   if let some data := payload then
     config := config ++ "request = \"POST\"\nheader = \"Content-Type: application/json\"\ndata-binary = " ++ quoted data.compress ++ "\n"
-  let output ← IO.Process.output {cmd := "curl", args := #["--config", "-"]} (some config)
+  let output ← IO.Process.output {cmd := "curl", args := #["--disable", "--config", "-"]} (some config)
   if output.exitCode != 0 then return .error (trim output.stderr)
   let lines := output.stdout.splitOn "\n"
   let code := lines.getLast!.toNat?.getD 0
   let body := String.intercalate "\n" (lines.dropLast)
   if code < 200 || code ≥ 300 then return .error ("upstream-status:" ++ trim body)
-  return Json.parse body
+  return do
+    let json ← Json.parse body
+    match json with
+    | .obj _ | .null => pure json
+    | _ => throw "upstream response must be a JSON object"
 
 def env (name fallbackValue : String) : IO String := do
   let value := trim ((← IO.getEnv name).getD "")

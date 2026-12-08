@@ -19,7 +19,9 @@ class Fixture(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         payload=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         seen.append((self.path,dict(self.headers),payload))
-        if self.path=='/failure':
+        if self.path=='/malformed':
+            self.respond(200,[])
+        elif self.path=='/failure':
             self.respond(503,{'error':'fixture unavailable'})
         else:
             self.respond(200,{'choices':[{'message':{'content':[{'text':' First line '},{'text':'Second line'}]}}]})
@@ -69,6 +71,8 @@ def main():
             with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
                 ids=list(pool.map(stage,range(60)))
             assert len(set(ids))==60
+        with service(LEAN,{**env,'OPENROUTER_ENDPOINT':endpoint+'/malformed'}) as base:
+            request(base,'/api/control/openrouter/vision',{'imageBase64':'dGVzdA=='},502)
         with service(LEAN,{**env,'OPENROUTER_ENDPOINT':endpoint+'/failure'}) as base:
             result=request(base,'/api/control/openrouter/vision',{'imageBase64':'dGVzdA=='},502)
             assert result['error'].startswith('openrouter vision failed: '),result
