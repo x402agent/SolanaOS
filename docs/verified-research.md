@@ -30,3 +30,9 @@ Provide ARISTOTLE_SERVICE_SECRET via your local secret environment, never on the
 
     go test ./cmd/research-evidence
     cd verification/research && lean Policy.lean
+
+## Clawd Lean research loop (4.36.0)
+
+The original uploaded bundle lives in [verification/clawd-lean-loop](../verification/clawd-lean-loop/README.md). Its seven files are preserved byte-for-byte, including the supplied verification log (historical evidence, not fresh CI). The proof-only state machine is sense → think → check → record, or beach on denial; beach is absorbing. It complements the separate 4.15.0 promotion predicate, not a replacement for that toolchain or a verified Go daemon.
+
+From the repo root: `python3 verification/clawd-lean-loop/check_replay.py`. It checks the pinned version, kernel source, and exact expected outcomes of the three reviewed fixtures. No arbitrary Lean input, paid jobs, signing, or network writes. The wrapper is a regression test, not a security boundary. Future integration: reviewed queue → Aristotle candidate → isolated Lean checker → artifact-bound receipt → wiki. Keep fixture receipts separate from production evidence. A RECORD receipt never authorizes trading or strategy promotion.
