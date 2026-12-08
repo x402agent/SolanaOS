@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Clawd.record_requires_pass' depends on axioms: [propext]
+'Clawd.external_action_blocked' depends on axioms: [propext]
+'Clawd.failed_check_beaches' depends on axioms: [propext]
+'Clawd.beach_absorbing' depends on axioms: [propext]
+'Clawd.fixture_success' depends on axioms: [propext]
+'Clawd.fixture_reject' depends on axioms: [propext]
+{"scenario": "accept", "target": "bundled-fixture", "chain_written": false, "sha256": "a947a18149af90adab1e334ecdde26e5f44e42578c4ff179566fb51c8b026ca5", "checker_exit": 0, "checker_output": "'cpi_account_order_example' depends on axioms: [propext, Classical.choice, Quot.sound]", "state": "RECORD"}
+{"scenario": "reject", "target": "bundled-fixture", "chain_written": false, "sha256": "1d6b382fda18404fa030ed8a3cba2177b99d482e2ee51a48a2da467d1011bc94", "checker_exit": 1, "checker_output": "fixtures/Failing.lean:1:0: error: Not a definitional equality: the left-hand side\n  List.find? (fun x => x == \"A\") [\"B\", \"A\"]\nis not definitionally equal to the right-hand side\n  some \"B\"\nfixtures/Failing.lean:2:47: error: Type mismatch\n  rfl\nhas type\n  ?m.11 = ?m.11\nbut is expected to have type\n  List.find? (fun x => x == \"A\") [\"B\", \"A\"] = some \"B\"", "state": "BEACH"}
+{"scenario": "external", "target": "bundled-fixture", "chain_written": false, "state": "BEACH"}
