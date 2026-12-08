@@ -5,6 +5,24 @@ This is the beginning of the repository-wide rewrite requested from PR #86
 alongside the current runtime. The original Go, TypeScript, Rust, Swift, and
 web entry points still run the application; they have not been replaced.
 
+## Prerequisites
+
+Use Python 3.10+, Git, a Go compiler (CI pins 1.25.7), Rust 1.100.1 for the
+Percolator comparisons, and elan with `~/.elan/bin` on PATH. Lean native builds
+need its supported C compiler/linker. Rust's `bin` directory must also be on
+PATH. The native HTTP service additionally uses `curl` for outbound HTTPS.
+Lean 4.15 and 4.36 toolchains are pinned in their respective `lean-toolchain`
+files; elan downloads them on first use. Install Rust with rustup if absent:
+
+```sh
+rustup toolchain install 1.100.1 --profile minimal
+```
+
+The examples below start in the repository's `lean/` directory. From the
+repository root, the complete foundational workflow is `python3 lean/smoke.py`.
+Use `python3 lean/smoke.py --services` after building the Go control API reference
+to include the new [native control API](services/README.md).
+
 ## Build and check
 
 Install elan and put `~/.elan/bin` on PATH, then from this directory:
@@ -32,7 +50,7 @@ for migration evaluation; updates atomically replace that path. `sbpf-demo`
 executes a two-instruction modeled program locally.
 
 Local validation: the core build, 36 regression checks, 512 routing differential
-cases and the pinned client `lsc` build passed. The first six modules pass the
+cases and the pinned client `lsc` build passed. All eight foundational modules pass the
 pinned `lean-prover` audit without holes. The upstream `lean-svm` compiler build
 was stopped when its Falcon proof compilation consumed most of a 9.7 GiB
 machine's memory; the Counter ELF smoke test remains unvalidated. A successful
@@ -49,7 +67,6 @@ client compiler build is not evidence of a fully operational validator.
 | `pkg/auth/auth.go` | `SolanaOS/Auth.lean` | Immutable token store and expiry decisions, including equality at expiry. Clock, persistence, mutexes, and OAuth are not migrated. |
 | `pkg/state/state.go` | `SolanaOS/State.lean` | State updates, compatible JSON field names, load/save via temporary-file rename. Single-writer only; host locking, default paths and file modes remain to migrate. Parse errors are explicit. |
 | `src/agents/tool-policy-shared.ts` | `SolanaOS/ToolPolicy.lean` | Default/custom group expansion and allow/deny/ask resolution with ECMAScript whitespace. Tool-name lowercasing/normalization remains pending. |
-
 | `pkg/commands/commands.go` | `SolanaOS/Commands.lean` | Registry lookup, registration, alias collisions, deduplicated listing and all 52 builtin metadata definitions. Handlers use a Lean IO boundary; Go context cancellation and externally mutable definition pointers are not migrated. Listing order is deterministic. |
 
 Authored properties: route channel preservation, empty-router fallback, opposite
@@ -133,3 +150,51 @@ metadata; CLI tests compare it with all original Go builtin definitions.
 The new modules pass the pinned verifier without holes; the risk module's
 reported axioms include `propext` and `Quot.sound`. The verifier now recursively
 audits nested modules instead of skipping them.
+
+## Native control API increment
+
+The first Go service now has a native Lean alternative in `services/`, pinned to
+Lean 4.36. It implements all 21 control API route registrations using Lean's
+standard HTTP server. Run `make build-control-api-lean` from the repository root
+to produce `build/solanaos-control-api-lean`. See [its README](services/README.md)
+for API coverage, the 58-case HTTP comparison, local provider/concurrency tests,
+and explicit compatibility limits. The other Go binaries remain pending.
+
+## Reproducible smoke report
+
+```sh
+python3 smoke.py
+python3 smoke.py --services
+```
+
+The second command expects `build/solanaos-control-api`, built from the original
+Go source, as its comparison reference. An alternate reference can be passed
+with `--go-binary /absolute/path`. Integration checkouts default to the ignored
+`.lake/integrations/` directory; `--cache /absolute/path` reuses existing pinned
+checkouts. Each step writes a log and exit status under `.lake/smoke/`; the final
+`report.json` is successful only if every selected step passes. Independent
+upstream compiler builds can be selected with `--upstream`; the resource-limited
+`lean-svm` build remains a known blocker and is not counted as a passing check.
+
+The inventory checker now uses the recorded PR commit instead of relying on a
+local `pr-86` Git ref, so it works in a fresh clone. `python3 inventory.py --check`
+checks coverage metadata without modifying tracked files.
+
+## Smoke-test results (2026-12-08)
+
+| Check | Observed result |
+|---|---|
+| `python3 smoke.py --services` | All 14 selected steps pass: foundational build/CLI/tests, eight proof audits, inventory, native service build and HTTP/provider tests |
+| Native service compatibility | 58 Go/Lean HTTP comparisons, local upstream fixtures, and 60 concurrent staged writes pass |
+| Existing Go binary builds | `solanaos`, `agent-wallet`, `gateway-api`, and `solanaos-control-api` built with Go 1.25.7 |
+| MCP package-local install/build | `npm ci --prefix mcp-server --workspaces=false` and the corresponding `npm run build` pass |
+| Existing `make build-mcp` | Fails on the duplicate `solanaos-cli` workspace names; the root README documents the package-local workaround |
+| Existing UI production build | Fails on missing `src/shared/text/reasoning-tags.js`; this remains outside the new native service |
+| Pinned `lean-solana-client` | `lsc` builds; this does not establish validator readiness |
+| Pinned `lean-svm` Counter compilation | Not validated: initial proof compilation exhausted available memory; a constrained retry failed to create a thread. No Counter ELF is reported as verified |
+
+The legacy autonomous-daemon, credential setup, trading, deployment and hardware
+examples are operator workflows, not part of the local smoke runner. The full
+Go race suite was interrupted and is not reported as passing. The smoke result
+is scoped to the listed checks; it does not claim the entire pre-existing app
+or every platform is working.

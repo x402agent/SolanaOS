@@ -1,5 +1,6 @@
 """Report every tracked implementation file; partial ports stay explicitly partial."""
 import json
+import argparse
 from collections import Counter
 from pathlib import Path
 import subprocess
@@ -22,21 +23,32 @@ PORTS = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail on inventory drift without writing")
+    args = parser.parse_args()
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     rows = []
     for name in sorted(filter(None, tracked)):
         if Path(name).suffix not in EXTENSIONS or name.startswith("lean/"):
             continue
         status, replacement = PORTS.get(name, ("pending", None))
+        if name == "cmd/solanaos-control-api/main.go" or name.startswith("pkg/controlapi/") and not name.endswith("_test.go"):
+            status, replacement = "native-service-port-with-limits", "lean/services/"
         rows.append({"source": name, "status": status, "replacement": replacement})
     report = {
-        "base_revision": subprocess.check_output(["git", "rev-parse", "pr-86"], cwd=ROOT, text=True).strip(),
+        "base_revision": "c9d477f5ae98d39ad279b0a94b927bf971e2e011",
         "scope": "entire repository, including bundled implementations and user interfaces",
         "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
         "counts": dict(Counter(row["status"] for row in rows)),
         "sources": rows,
     }
-    (ROOT / "lean/migration-inventory.json").write_text(json.dumps(report, indent=2) + "\n")
+    target = ROOT / "lean/migration-inventory.json"
+    contents = json.dumps(report, indent=2) + "\n"
+    if args.check:
+        if target.read_text() != contents:
+            raise SystemExit("Inventory differs; run python3 inventory.py to refresh it")
+    else:
+        target.write_text(contents)
     print(json.dumps(report["counts"], sort_keys=True))
 
 

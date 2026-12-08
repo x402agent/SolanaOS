@@ -19,7 +19,32 @@ SolanaClawd.com
 
 Autonomous local-first runtime for Solana trading, research, wallets, automation, agent memory, Seeker/mobile control, and hardware-aware workflows.
 
-**Pure Go · <10MB binary · Telegram-native · Seeker-ready · Solana developer tooling included**
+**Go runtime · Native Lean service migration · Telegram-native · Seeker-ready · Solana developer tooling included**
+
+### Lean rewrite in progress
+
+The repository-wide Lean rewrite has started alongside the existing runtime.
+The current increment covers routing, command registration and 52 builtin
+definitions, token/state/tool-policy logic, Percolator risk calculations, and
+modeled sBPF execution. A native Lean control API now serves the original HTTP
+routes, including chat, threads, staged intents and provider adapters. The Go
+daemon and web/native interfaces remain active;
+this is not yet a complete Lean replacement.
+
+See [Lean setup, smoke tests, and migration coverage](lean/README.md) for pinned
+toolchains, the `lean-svm`, `lean-prover`, and `lean-solana-client` integrations,
+and the remaining work. With the documented prerequisites installed, run from
+the repository root:
+
+```sh
+python3 lean/smoke.py
+```
+
+This builds the Lean executables and checks regression behavior, Go/Rust
+comparisons, all migrated CLI commands, proof audits, and inventory consistency.
+Logs and the pass/fail report are saved under `lean/.lake/smoke/`. Independent
+upstream compiler builds are opt-in with `--upstream`; their status is separate
+from the SolanaOS runtime migration.
 
 <p>
   <a href="https://github.com/x402agent/SolanaOS"><img src="https://img.shields.io/badge/GitHub-SolanaOS-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repo"></a>
@@ -72,6 +97,27 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 </p>
 
 </div>
+
+## Native Lean control API
+
+Install the [Lean prerequisites](lean/README.md#prerequisites), then from the
+repository root:
+
+```sh
+make build-control-api-lean
+./build/solanaos-control-api-lean -addr 127.0.0.1:18789
+```
+
+The Lean service uses the same route names and OpenRouter environment variables
+as the Go control API. This service keeps state in memory and stages trade
+intents; it does not sign or broadcast transactions. It uses `curl` for outbound
+HTTPS. See [service coverage, differences and tests](lean/services/README.md).
+To compare it with the Go reference and run the local provider fixtures:
+
+```sh
+make test-control-api-lean
+python3 lean/smoke.py --services
+```
 
 ## One-Shot Start
 
@@ -924,14 +970,16 @@ Compatibility npm packages still exist:
 
 ```bash
 git clone https://github.com/x402agent/SolanaOS.git
-cd solanaos
+cd SolanaOS
 cp .env.example .env              # fill in keys (see Minimum useful .env below)
 
 # Build everything
 make build                        # solanaos binary (UI embed + Go)
 make build-agent-wallet           # agent-wallet binary (port 8421)
 make build-gateway-api            # standalone gateway-api binary (port 18790)
-make build-mcp                    # solanaos-mcp TypeScript server (port 3001)
+# Package-local install avoids the duplicate solanaos-cli workspace names.
+npm ci --prefix mcp-server --workspaces=false
+npm run build --prefix mcp-server --workspaces=false  # MCP server (port 3001)
 
 # Start all services in one shot
 bash start.sh                     # agent-wallet → daemon → mcp

@@ -1,0 +1,11 @@
+name = "solanaos-services"
+version = "0.1.0"
+defaultTargets = ["solanaos-control-api"]
+
+[[lean_lib]]
+name = "ControlApi"
+
+[[lean_exe]]
+name = "solanaos-control-api"
+root = "Main"
+moreLinkArgs = ["-Wl,--strip-all"]

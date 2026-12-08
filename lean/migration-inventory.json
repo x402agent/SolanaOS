@@ -3,7 +3,8 @@
   "scope": "entire repository, including bundled implementations and user interfaces",
   "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
   "counts": {
-    "pending": 727,
+    "pending": 709,
+    "native-service-port-with-limits": 18,
     "partial-pure-logic": 1,
     "partial-registry-and-metadata": 1,
     "ported-with-domain-limits": 1,
@@ -515,8 +516,8 @@
     },
     {
       "source": "cmd/solanaos-control-api/main.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "cmd/solanaos-control-api/main_test.go",
@@ -990,53 +991,53 @@
     },
     {
       "source": "pkg/controlapi/controllers/chat_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/intents_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/openrouter_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/pumpfun_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/status_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/thread_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/tokenmill_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/controllers/trade_controller.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/httpjson/httpjson.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/router.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/router_test.go",
@@ -1045,38 +1046,38 @@
     },
     {
       "source": "pkg/controlapi/services/chat_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/services/config_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/services/execution_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/services/jupiter_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/services/thread_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/services/vision_service.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/controlapi/types/types.go",
-      "status": "pending",
-      "replacement": null
+      "status": "native-service-port-with-limits",
+      "replacement": "lean/services/"
     },
     {
       "source": "pkg/cron/cron.go",
