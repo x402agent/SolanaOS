@@ -19,3 +19,14 @@ SolanaOS is the canonical runtime, not the claim that the current Go daemon is v
 6. Integrate the wiki as a read-only workload before any privileged operations. Keep signing and spending disabled by default. Preserve original attribution and audit license boundaries.
 
 No production rollout or paid proof submissions are authorized by this change. No assertion of full OS verification.
+
+## Read-only Aristotle CLI
+
+From the repository root:
+
+    ARISTOTLE_URL=https://your-trusted-aristotle-origin go run ./cmd/research-evidence -record <record-id> -required conservation
+
+Provide ARISTOTLE_SERVICE_SECRET via your local secret environment, never on the command line. Exit 0 means eligible for an independent recheck, 2 means ineligible, 1 means request/configuration failure. Promotion is always false. Required property names must come from a reviewed manifest, not the response. The command is independent of the daemon; daemon wiring remains a release gate.
+
+    go test ./cmd/research-evidence
+    cd verification/research && lean Policy.lean
