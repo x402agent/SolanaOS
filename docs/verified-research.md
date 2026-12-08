@@ -1,0 +1,21 @@
+# SolanaOS verified research migration
+
+SolanaOS is the canonical runtime, not the claim that the current Go daemon is verified. Clawd AutoResearch is the research and memory workload; Aristotle Agent is the verification service. Retain upstream model-training references and licenses.
+
+## Phase 1
+
+- Synthetic Go backtests are explicitly labeled and cannot promote or persist a strategy through the existing acceptance path.
+- `verification/research/Policy.lean` specifies a small promotion predicate. Check it with the pinned Lean toolchain; it is not yet connected to Go and proves no market performance or runtime correctness.
+- Read Aristotle project/record verdicts with service authentication. Only COMPLETE with the exact required properties PROVED is eligible for independent recheck, never sufficient to authorize promotion.
+- Keep paid submissions behind Aristotle's existing prepare/confirm and credit cap workflow.
+
+## Phase 2 release gates
+
+1. Real deterministic replay with immutable data, costs, baseline and candidate hashes.
+2. Reviewed exact property manifest and source/binary binding; no empty or unexpected property set.
+3. Independent Lean kernel check, no holes or unapproved axioms. Pin compiler, dependencies and proof artifacts.
+4. Implement trusted receipt validation and connect it to policy execution. Bind each receipt to the exact candidate, replay and property manifest.
+5. Differentially test the executable policy against Lean; reject stale, partial, missing, malformed and synthetic evidence.
+6. Integrate the wiki as a read-only workload before any privileged operations. Keep signing and spending disabled by default. Preserve original attribution and audit license boundaries.
+
+No production rollout or paid proof submissions are authorized by this change. No assertion of full OS verification.
