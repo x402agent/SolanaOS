@@ -1,4 +1,4 @@
-app = "my-solanaos"
+app = "solanaos-2ffead0d"
 primary_region = "iad"
 kill_signal = "SIGINT"
 kill_timeout = "30s"
@@ -14,17 +14,12 @@ kill_timeout = "30s"
   SOLANAOS_SOUL_PATH = "/app/SOUL.md"
   SOLANAOS_SKILLS_DIR = "/app/skills"
   SOLANAOS_FLY_START_DAEMON = "true"
-  SOLANAOS_DAEMON_FLAGS = "--no-ooda"
-  OODA_MODE = "simulated"
   SOLANAOS_FLY_START_GATEWAY = "false"
-  SOLANAOS_FLY_GATEWAY_BIND = "127.0.0.1"
-  SOLANAOS_FLY_GATEWAY_PORT = "18790"
   GATEWAY_BIND = "public"
-  GATEWAY_AUTH_MODE = "token"
+  GATEWAY_AUTH_MODE = "password"
   GATEWAY_AUTH_ALLOW_TAILSCALE = "false"
   GATEWAY_TAILSCALE_MODE = "off"
 
-# Web console — primary HTTP service
 [http_service]
   internal_port = 18800
   force_https = true
@@ -32,13 +27,6 @@ kill_timeout = "30s"
   auto_start_machines = true
   min_machines_running = 1
   processes = ["app"]
-
-  [[http_service.checks]]
-    grace_period = "30s"
-    interval = "30s"
-    method = "GET"
-    timeout = "5s"
-    path = "/health"
 
 [[vm]]
   size = "shared-cpu-2x"
