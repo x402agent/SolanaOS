@@ -62,6 +62,7 @@ type ExperimentResult struct {
 	MutatedParam   string         `json:"mutated_param"`
 	OldValue       interface{}    `json:"old_value"`
 	NewValue       interface{}    `json:"new_value"`
+	EvidenceKind   string         `json:"evidence_kind"`
 	Metric         float64        `json:"metric"` // Sharpe × WinRate
 	Sharpe         float64        `json:"sharpe"`
 	WinRate        float64        `json:"win_rate"`
@@ -190,24 +191,12 @@ func (rl *ResearchLoop) runExperiment(num int) ExperimentResult {
 
 	metric := sharpe * winRate
 
-	// Accept/reject
+	// Synthetic scores are diagnostic only. No strategy promotion is permitted.
 	accepted := false
-	reason := ""
-
-	if trades < 10 {
-		reason = fmt.Sprintf("insufficient trades (%d < 10)", trades)
-	} else if drawdown > 0.15 {
-		reason = fmt.Sprintf("max drawdown too high (%.1f%% > 15%%)", drawdown*100)
-	} else if metric > rl.bestMetric {
-		accepted = true
-		reason = fmt.Sprintf("metric improved: %.4f → %.4f", rl.bestMetric, metric)
-		rl.bestMetric = metric
-		rl.currentParams = mutated
-	} else {
-		reason = fmt.Sprintf("no improvement: %.4f ≤ %.4f", metric, rl.bestMetric)
-	}
+	reason := "synthetic backtest; real replay and verified policy evidence required"
 
 	return ExperimentResult{
+		EvidenceKind: "synthetic",
 		ID:           id,
 		Hypothesis:   fmt.Sprintf("Mutating %s from %v to %v may improve Sharpe×WinRate", param, oldVal, newVal),
 		MutatedParam: param,
