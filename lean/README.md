@@ -189,7 +189,7 @@ checks coverage metadata without modifying tracked files.
 | Existing Go binary builds | `solanaos`, `agent-wallet`, `gateway-api`, and `solanaos-control-api` built with Go 1.25.7 |
 | MCP package-local install/build | `npm ci --prefix mcp-server --workspaces=false` and the corresponding `npm run build` pass |
 | Existing `make build-mcp` | Fails on the duplicate `solanaos-cli` workspace names; the root README documents the package-local workaround |
-| Existing UI production build | Fails on missing `src/shared/text/reasoning-tags.js`; this remains outside the new native service |
+| Existing UI production build | Passes with `npm ci --prefix ui --workspaces=false && npm run build --prefix ui --workspaces=false` after adding `src/shared/text/reasoning-tags.ts` |
 | Pinned `lean-solana-client` | `lsc` builds; this does not establish validator readiness |
 | Pinned `lean-svm` Counter compilation | Not validated: initial proof compilation exhausted available memory; a constrained retry failed to create a thread. No Counter ELF is reported as verified |
 

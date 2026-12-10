@@ -3,7 +3,7 @@
   "scope": "entire repository, including bundled implementations and user interfaces",
   "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
   "counts": {
-    "pending": 709,
+    "pending": 854,
     "native-service-port-with-limits": 18,
     "partial-pure-logic": 1,
     "partial-registry-and-metadata": 1,
@@ -485,6 +485,661 @@
       "replacement": null
     },
     {
+      "source": "clawdbot/cmd/clawdbot-tui/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/cmd/clawdbot/hardware.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/cmd/clawdbot/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/cmd/clawdbot/quickstart_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/cmd/clawdbot/zero.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/npm/clawdbot/bin/clawdbot.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/npm/clawdbot/lib/install.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/npm/clawdbot/lib/resolve.js",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/agent.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/channels.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/godmode_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/hooks.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/ooda.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/prompts.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/scratchpad.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/agent/toolexec.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/futures.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/market.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/trader.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/aster/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/auth/auth.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/birthfund/funding.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/birthfund/funding_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/bus/bus.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/catalog/catalog.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/catalog/catalog_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/catalog/compress.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/catalog/compress_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/channels/channels.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/clawdcode/clawdcode.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/clawdcode/clawdcode_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/commands/commands.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/config/config.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/config/version.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/constants/constants.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/cron/cron.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/devices/devices.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/dna/dna.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/dna/dna_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/doctor/doctor.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/fileutil/fileutil.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/fileutil/fileutil_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/gameoflife/life.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/gameoflife/life_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/autotune.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/engine.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/feedback.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/godmode_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/score.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/stm.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/godmode/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/hardware/adapter.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/hardware/modulino.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/health/health.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/heartbeat/heartbeat.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/identity/identity.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/keyvault/vault.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/keyvault/vault_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/laws/laws.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/laws/laws_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/logger/logger.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/mcp/mcp.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/media/media.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/memory/memory.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/memory/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/memory/vault.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/middleout/cache.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/middleout/loop.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/middleout/middleout_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/migrate/migrate.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/ooda/runner.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/ooda/runner_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/ooda/ticks.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/ooda/ticks_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/packaging/macos.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/packaging/macos_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/packaging/npm.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/packaging/npm_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/perfbench/perfbench.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/phoenix/client.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/phoenix/tx.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/phoenix/tx_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/phoenix/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/providers/providers.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/providers/providers_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/research/research.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/routing/routing.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/session/session.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/skills/birth.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/skills/birth_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/skills/skills.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/birdeye_tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/birdeye_types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/birdeye_v3.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/clients.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/jupiter_price.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/market_live.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/perps.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/price_answer.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/price_answer_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/trending.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/solana/trending_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/spinner/spinner.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/state/state.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/backtest.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/backtest_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/optimize.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/optimize_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/strategy.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/strategy/strategy_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/tools/tools.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/trading/portfolio.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/trading/portfolio_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/trading/risk.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/trading/risk_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/utils/utils.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/voice/voice.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/vulcan/vulcan.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/vulcan/vulcan_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/wallet/wallet.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/wallet/wallet_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/weissman/weissman.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/weissman/weissman_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/intents.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/loop.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/norecursion_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/transcript.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/types.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "clawdbot/pkg/zero/zero_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "cmd/gateway-api/main.go",
       "status": "pending",
       "replacement": null
@@ -615,6 +1270,21 @@
       "replacement": null
     },
     {
+      "source": "formal/risk-gate/lean/RiskGate.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "formal/risk-gate/rust/src/lib.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "formal/risk-gate/rust/tests/differential.rs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "hardware.go",
       "status": "pending",
       "replacement": null
@@ -630,12 +1300,27 @@
       "replacement": null
     },
     {
+      "source": "internal/hal/hal_interface_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "internal/hal/hal_linux.go",
       "status": "pending",
       "replacement": null
     },
     {
+      "source": "internal/hal/hal_linux_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "internal/hal/hal_stub.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "internal/hal/hal_stub_test.go",
       "status": "pending",
       "replacement": null
     },
@@ -845,12 +1530,22 @@
       "replacement": null
     },
     {
+      "source": "pkg/aster/parity_vectors_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "pkg/aster/tools.go",
       "status": "pending",
       "replacement": null
     },
     {
       "source": "pkg/aster/trader.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/aster/trader_safety_test.go",
       "status": "pending",
       "replacement": null
     },
@@ -1086,6 +1781,11 @@
     },
     {
       "source": "pkg/cron/schedule.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/daemon/aster_open_args_test.go",
       "status": "pending",
       "replacement": null
     },
@@ -1386,6 +2086,11 @@
     },
     {
       "source": "pkg/learning/session_search.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "pkg/learning/session_search_test.go",
       "status": "pending",
       "replacement": null
     },
@@ -1830,6 +2535,11 @@
       "replacement": null
     },
     {
+      "source": "pkg/trading/engine_safety_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "pkg/utils/utils.go",
       "status": "pending",
       "replacement": null
@@ -2021,6 +2731,16 @@
     },
     {
       "source": "services/agent-wallet/evm.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/kdf.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "services/agent-wallet/kdf_test.go",
       "status": "pending",
       "replacement": null
     },
@@ -2791,6 +3511,11 @@
     },
     {
       "source": "src/shared/text/assistant-visible-text.ts",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "src/shared/text/reasoning-tags.ts",
       "status": "pending",
       "replacement": null
     },

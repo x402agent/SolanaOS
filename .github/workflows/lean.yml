@@ -26,6 +26,7 @@ jobs:
           lake exe tests
           python3 tests/parity.py
           python3 tests/cli.py
+          python3 inventory.py --check
       - name: Compare Percolator with Rust
         working-directory: lean
         run: |
