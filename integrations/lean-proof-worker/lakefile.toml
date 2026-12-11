@@ -1,0 +1,6 @@
+name = "clawd_skill_policy"
+version = "0.1.0"
+defaultTargets = ["SkillPolicy"]
+
+[[lean_lib]]
+name = "SkillPolicy"
