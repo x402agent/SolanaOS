@@ -80,7 +80,7 @@ func (h *HumeAnalyzer) AnalyzeBytes(ctx context.Context, audio []byte) (*Emotion
 
 	// Send audio payload — request prosody (voice emotion) model
 	payload := map[string]interface{}{
-		"data":   encoded,
+		"data": encoded,
 		"models": map[string]interface{}{
 			"prosody": map[string]interface{}{},
 		},

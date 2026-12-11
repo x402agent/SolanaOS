@@ -21,15 +21,15 @@ const (
 )
 
 type config struct {
-	port       string
-	websiteDir string
-	setupHost  string
-	setupPort  string
-	setupTLS   bool
-	apiKey     string
-	network    string
-	heliusRPC  string
-	xaiKey     string
+	port            string
+	websiteDir      string
+	setupHost       string
+	setupPort       string
+	setupTLS        bool
+	apiKey          string
+	network         string
+	heliusRPC       string
+	xaiKey          string
 	openRouterModel string
 }
 
@@ -191,12 +191,12 @@ func main() {
 	}
 	mux.HandleFunc("/health", withCORS(func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{
-			"status":      "healthy",
-			"service":     "solanaos-gateway-api",
-			"version":     apiVersion,
-			"websiteDir":  cfg.websiteDir,
-			"controlAPI":  "/api/control/status",
-			"fleetAPI":    "/api/fleet",
+			"status":       "healthy",
+			"service":      "solanaos-gateway-api",
+			"version":      apiVersion,
+			"websiteDir":   cfg.websiteDir,
+			"controlAPI":   "/api/control/status",
+			"fleetAPI":     "/api/fleet",
 			"setupCodeAPI": "/api/setup-code",
 		})
 	}))

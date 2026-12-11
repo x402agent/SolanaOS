@@ -48,8 +48,8 @@ type Session struct {
 type CreateOptions struct {
 	UseProxy     bool              `json:"useProxy,omitempty"`
 	SolveCaptcha bool              `json:"solveCaptcha,omitempty"`
-	Timeout      int               `json:"timeout,omitempty"`  // milliseconds
-	Region       string            `json:"region,omitempty"`   // "lax", "ord", "iad"
+	Timeout      int               `json:"timeout,omitempty"` // milliseconds
+	Region       string            `json:"region,omitempty"`  // "lax", "ord", "iad"
 	UserAgent    string            `json:"userAgent,omitempty"`
 	DeviceConfig *DeviceConfig     `json:"deviceConfig,omitempty"`
 	Metadata     map[string]string `json:"metadata,omitempty"`

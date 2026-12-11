@@ -2,10 +2,11 @@
 // Telegram Login Widget verification + session management for the web dashboard.
 //
 // Flow:
-//   GET  /login              → serve login page with Telegram widget
-//   GET  /auth/telegram      → widget callback (query params)
-//   POST /auth/logout        → clear session
-//   All other routes check for valid session cookie when auth is enabled.
+//
+//	GET  /login              → serve login page with Telegram widget
+//	GET  /auth/telegram      → widget callback (query params)
+//	POST /auth/logout        → clear session
+//	All other routes check for valid session cookie when auth is enabled.
 package nanobot
 
 import (

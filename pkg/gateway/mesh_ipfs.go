@@ -110,8 +110,8 @@ func (h *MeshIPFSHandler) handleReceive(w http.ResponseWriter, r *http.Request) 
 		}
 
 		_, err = h.cfg.Hub.UploadCrossIdentity(ctx, h.cfg.Wallet, "", h.cfg.DeviceID, req.FileName, resp.Body, map[string]string{
-			"source":     "mesh_sync",
-			"origin_cid": req.CID,
+			"source":        "mesh_sync",
+			"origin_cid":    req.CID,
 			"origin_wallet": req.Wallet,
 		})
 		if err != nil {

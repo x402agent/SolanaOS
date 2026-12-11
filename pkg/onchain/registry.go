@@ -42,15 +42,15 @@ var (
 
 // AgentMetadata is the on-chain representation of a SolanaOS agent.
 type AgentMetadata struct {
-	Name        string   `json:"name"`
-	Symbol      string   `json:"symbol"`
-	Description string   `json:"description"`
-	Image       string   `json:"image"`
-	AgentPubkey string   `json:"agent_pubkey"`
-	Version     string   `json:"version"`
-	Skills      []string `json:"skills"`
-	RegisteredAt string  `json:"registered_at"`
-	Fingerprint string   `json:"fingerprint"`
+	Name         string   `json:"name"`
+	Symbol       string   `json:"symbol"`
+	Description  string   `json:"description"`
+	Image        string   `json:"image"`
+	AgentPubkey  string   `json:"agent_pubkey"`
+	Version      string   `json:"version"`
+	Skills       []string `json:"skills"`
+	RegisteredAt string   `json:"registered_at"`
+	Fingerprint  string   `json:"fingerprint"`
 }
 
 // RegistrationResult is returned after a successful agent registration.

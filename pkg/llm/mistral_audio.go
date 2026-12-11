@@ -15,10 +15,10 @@ import (
 )
 
 const (
-	mistralAPIBase       = "https://api.mistral.ai/v1"
-	mistralTTSModel      = "voxtral-mini-tts-2603"
-	mistralSTTModel      = "voxtral-mini-transcribe-2507"
-	mistralDefaultVoice  = "98559b22-62b5-4a64-a7cd-fc78ca41faa8" // Paul - Confident
+	mistralAPIBase      = "https://api.mistral.ai/v1"
+	mistralTTSModel     = "voxtral-mini-tts-2603"
+	mistralSTTModel     = "voxtral-mini-transcribe-2507"
+	mistralDefaultVoice = "98559b22-62b5-4a64-a7cd-fc78ca41faa8" // Paul - Confident
 )
 
 // MistralAudioClient handles Mistral TTS and STT.

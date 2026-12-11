@@ -46,10 +46,10 @@ type Config struct {
 
 // Dreamer runs background memory consolidation sweeps over a ClawVault.
 type Dreamer struct {
-	vault      *memory.ClawVault
-	dreamsDir  string // .clawvault/dreams/
-	diaryPath  string // vault/.dreams/DREAMS.md
-	cfg        Config
+	vault     *memory.ClawVault
+	dreamsDir string // .clawvault/dreams/
+	diaryPath string // vault/.dreams/DREAMS.md
+	cfg       Config
 }
 
 // New creates a Dreamer backed by the vault at vaultPath.
@@ -279,12 +279,12 @@ func (dr *Dreamer) remPhase(candidates []Candidate) []string {
 
 // Deep ranking weights.
 const (
-	wRelevance    = 0.30
-	wFrequency    = 0.24
-	wTradeSignal  = 0.15
-	wRecency      = 0.15
-	wDiversity    = 0.10
-	wTagRichness  = 0.06
+	wRelevance   = 0.30
+	wFrequency   = 0.24
+	wTradeSignal = 0.15
+	wRecency     = 0.15
+	wDiversity   = 0.10
+	wTagRichness = 0.06
 )
 
 // deepPhase ranks candidates using weighted signals and promotes qualifying entries

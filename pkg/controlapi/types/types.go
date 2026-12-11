@@ -98,11 +98,11 @@ type VisionAnalyzeResponse struct {
 }
 
 type ControlStatus struct {
-	Service         string           `json:"service"`
-	OpenRouter      OpenRouterConfig `json:"openRouter"`
-	ThreadCount     int              `json:"threadCount"`
-	StagedIntentCount int            `json:"stagedIntentCount"`
-	Features        []string         `json:"features"`
+	Service           string           `json:"service"`
+	OpenRouter        OpenRouterConfig `json:"openRouter"`
+	ThreadCount       int              `json:"threadCount"`
+	StagedIntentCount int              `json:"stagedIntentCount"`
+	Features          []string         `json:"features"`
 }
 
 type ChatUser struct {

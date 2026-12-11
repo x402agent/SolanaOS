@@ -21,9 +21,9 @@ const (
 // (OpenAI-compatible /v1/chat/completions endpoint).
 func (c *Client) chatLlamaCpp(ctx context.Context, baseURL, model string, messages []map[string]interface{}) (string, error) {
 	payload := map[string]interface{}{
-		"model":    model,
-		"messages": messages,
-		"stream":   false,
+		"model":       model,
+		"messages":    messages,
+		"stream":      false,
 		"temperature": 0.2,
 	}
 

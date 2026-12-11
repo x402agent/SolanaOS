@@ -31,14 +31,14 @@ type Config struct {
 
 // Client is the Pinata Private IPFS client.
 type Client struct {
-	cfg    Config
-	http   *http.Client
+	cfg  Config
+	http *http.Client
 }
 
 // New creates a Pinata client from config.
 func New(cfg Config) *Client {
 	return &Client{
-		cfg: cfg,
+		cfg:  cfg,
 		http: &http.Client{Timeout: 120 * time.Second},
 	}
 }

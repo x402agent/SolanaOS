@@ -292,19 +292,45 @@ func (a *mobileAPI) handleState(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func (a *mobileAPI) handleWallet(w http.ResponseWriter, r *http.Request)         { writeJSON(w, http.StatusOK, a.walletPayload()) }
-func (a *mobileAPI) handleCompanion(w http.ResponseWriter, r *http.Request)      { writeJSON(w, http.StatusOK, a.companionPayload()) }
-func (a *mobileAPI) handleTrading(w http.ResponseWriter, r *http.Request)        { writeJSON(w, http.StatusOK, a.tradingPayload()) }
-func (a *mobileAPI) handleWatchlist(w http.ResponseWriter, r *http.Request)      { writeJSON(w, http.StatusOK, a.watchlistPayload()) }
-func (a *mobileAPI) handleTrending(w http.ResponseWriter, r *http.Request)       { writeJSON(w, http.StatusOK, a.trendingPayload()) }
-func (a *mobileAPI) handlePositions(w http.ResponseWriter, r *http.Request)      { writeJSON(w, http.StatusOK, a.positionsPayload()) }
-func (a *mobileAPI) handleStrategy(w http.ResponseWriter, r *http.Request)       { writeJSON(w, http.StatusOK, a.strategyPayload()) }
-func (a *mobileAPI) handleHardware(w http.ResponseWriter, r *http.Request)       { writeJSON(w, http.StatusOK, a.hardwarePayload()) }
-func (a *mobileAPI) handleServices(w http.ResponseWriter, r *http.Request)       { writeJSON(w, http.StatusOK, a.servicesPayload()) }
-func (a *mobileAPI) handleDevice(w http.ResponseWriter, r *http.Request)         { writeJSON(w, http.StatusOK, a.devicePayload()) }
-func (a *mobileAPI) handleNotifications(w http.ResponseWriter, r *http.Request)  { writeJSON(w, http.StatusOK, a.notificationsPayload()) }
-func (a *mobileAPI) handleCanvas(w http.ResponseWriter, r *http.Request)         { writeJSON(w, http.StatusOK, a.canvasPayload()) }
-func (a *mobileAPI) handlePrefs(w http.ResponseWriter, r *http.Request)          { writeJSON(w, http.StatusOK, a.prefsPayload()) }
+func (a *mobileAPI) handleWallet(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.walletPayload())
+}
+func (a *mobileAPI) handleCompanion(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.companionPayload())
+}
+func (a *mobileAPI) handleTrading(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.tradingPayload())
+}
+func (a *mobileAPI) handleWatchlist(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.watchlistPayload())
+}
+func (a *mobileAPI) handleTrending(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.trendingPayload())
+}
+func (a *mobileAPI) handlePositions(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.positionsPayload())
+}
+func (a *mobileAPI) handleStrategy(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.strategyPayload())
+}
+func (a *mobileAPI) handleHardware(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.hardwarePayload())
+}
+func (a *mobileAPI) handleServices(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.servicesPayload())
+}
+func (a *mobileAPI) handleDevice(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.devicePayload())
+}
+func (a *mobileAPI) handleNotifications(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.notificationsPayload())
+}
+func (a *mobileAPI) handleCanvas(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.canvasPayload())
+}
+func (a *mobileAPI) handlePrefs(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.prefsPayload())
+}
 
 func (a *mobileAPI) handleThreads(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
@@ -365,12 +391,24 @@ func (a *mobileAPI) handleControlThreads(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, map[string]any{"success": true, "data": a.threadsPayload()})
 }
 
-func (a *mobileAPI) handleControlQuoteTrade(w http.ResponseWriter, r *http.Request)     { a.handleControlOp(w, "quoteTrade", r) }
-func (a *mobileAPI) handleControlStageTrade(w http.ResponseWriter, r *http.Request)     { a.handleControlOp(w, "stageTrade", r) }
-func (a *mobileAPI) handleControlLaunchPumpfun(w http.ResponseWriter, r *http.Request)  { a.handleControlOp(w, "launchPumpfun", r) }
-func (a *mobileAPI) handleControlBuyPumpfun(w http.ResponseWriter, r *http.Request)     { a.handleControlOp(w, "buyPumpfun", r) }
-func (a *mobileAPI) handleControlSellPumpfun(w http.ResponseWriter, r *http.Request)    { a.handleControlOp(w, "sellPumpfun", r) }
-func (a *mobileAPI) handleControlTokenMillMarket(w http.ResponseWriter, r *http.Request) { a.handleControlOp(w, "createTokenMill", r) }
+func (a *mobileAPI) handleControlQuoteTrade(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "quoteTrade", r)
+}
+func (a *mobileAPI) handleControlStageTrade(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "stageTrade", r)
+}
+func (a *mobileAPI) handleControlLaunchPumpfun(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "launchPumpfun", r)
+}
+func (a *mobileAPI) handleControlBuyPumpfun(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "buyPumpfun", r)
+}
+func (a *mobileAPI) handleControlSellPumpfun(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "sellPumpfun", r)
+}
+func (a *mobileAPI) handleControlTokenMillMarket(w http.ResponseWriter, r *http.Request) {
+	a.handleControlOp(w, "createTokenMill", r)
+}
 
 func (a *mobileAPI) handleControlOpenRouterConfig(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
@@ -538,13 +576,13 @@ func (a *mobileAPI) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 			"calendar.events", "calendar.add", "motion.activity", "motion.pedometer", "sms.send", "debug.logs", "debug.ed25519",
 		},
 		"flags": map[string]any{
-			"cameraEnabled":           true,
-			"locationEnabled":         true,
-			"smsAvailable":            true,
-			"voiceWakeEnabled":        true,
-			"motionActivityAvailable": true,
+			"cameraEnabled":            true,
+			"locationEnabled":          true,
+			"smsAvailable":             true,
+			"voiceWakeEnabled":         true,
+			"motionActivityAvailable":  true,
 			"motionPedometerAvailable": true,
-			"debugBuild":              true,
+			"debugBuild":               true,
 		},
 	})
 }
@@ -642,14 +680,14 @@ func (a *mobileAPI) positionsPayload() []map[string]any {
 
 func (a *mobileAPI) strategyPayload() map[string]any {
 	return map[string]any{
-		"name":       "RSI+EMA Crossover",
-		"rsiPeriod":  14,
-		"emaFast":    9,
-		"emaSlow":    21,
+		"name":        "RSI+EMA Crossover",
+		"rsiPeriod":   14,
+		"emaFast":     9,
+		"emaSlow":     21,
 		"maxPosition": 5.0,
-		"stopLoss":   0.05,
-		"takeProfit": 0.15,
-		"signals":    []string{"RSI oversold", "EMA bullish cross"},
+		"stopLoss":    0.05,
+		"takeProfit":  0.15,
+		"signals":     []string{"RSI oversold", "EMA bullish cross"},
 	}
 }
 
@@ -676,9 +714,9 @@ func (a *mobileAPI) threadsPayload() []map[string]any {
 
 func (a *mobileAPI) solanaPayload() map[string]any {
 	return map[string]any{
-		"controlConnected":  true,
-		"controlBaseUrl":    "/api/control",
-		"trackerConfigured": true,
+		"controlConnected":       true,
+		"controlBaseUrl":         "/api/control",
+		"trackerConfigured":      true,
 		"trackerStreamConnected": true,
 		"datastreamConnected":    true,
 		"trackerStatusText":      "Connected · streaming",
@@ -689,21 +727,21 @@ func (a *mobileAPI) solanaPayload() map[string]any {
 			{"mint": randomAddress(), "symbol": "JUP", "name": "Jupiter", "price": 1.42, "marketCap": 1.9e9, "liquidity": 1.8e7},
 		},
 		"selectedToken": map[string]any{
-			"mint":       randomAddress(),
-			"symbol":     "TRUMP",
-			"name":       "TRUMP",
-			"price":      14.23,
-			"marketCap":  1.42e10,
-			"liquidity":  2.4e6,
-			"holders":    234000,
-			"buys24h":    45000,
-			"sells24h":   23000,
+			"mint":           randomAddress(),
+			"symbol":         "TRUMP",
+			"name":           "TRUMP",
+			"price":          14.23,
+			"marketCap":      1.42e10,
+			"liquidity":      2.4e6,
+			"holders":        234000,
+			"buys24h":        45000,
+			"sells24h":       23000,
 			"priceChange1m":  0.3,
 			"priceChange5m":  1.2,
 			"priceChange1h":  -0.8,
 			"priceChange24h": 5.2,
 			"risk": map[string]any{
-				"rugged":           false,
+				"rugged":             false,
 				"top10HolderPercent": 18.4,
 				"devHolderPercent":   0.1,
 				"bundlerPercent":     2.3,
@@ -755,10 +793,10 @@ func (a *mobileAPI) voicePayload() map[string]any {
 	a.mu.RLock()
 	defer a.mu.RUnlock()
 	return map[string]any{
-		"connected":   false,
-		"voice":       "Eve",
-		"isListening": true,
-		"isSpeaking":  false,
+		"connected":    false,
+		"voice":        "Eve",
+		"isListening":  true,
+		"isSpeaking":   false,
 		"vadThreshold": 0.5,
 		"sampleRate":   24000,
 		"transcript":   cloneRows(a.voiceLog),
@@ -974,8 +1012,8 @@ func (a *mobileAPI) processInvoke(command string, params json.RawMessage) invoke
 		return invokeOK(a.notificationsPayload())
 	case "notifications.actions":
 		var req struct {
-			Key      string `json:"key"`
-			Action   string `json:"action"`
+			Key       string `json:"key"`
+			Action    string `json:"action"`
 			ReplyText string `json:"replyText"`
 		}
 		_ = json.Unmarshal(params, &req)

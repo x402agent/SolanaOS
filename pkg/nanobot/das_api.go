@@ -32,10 +32,10 @@ type DASAsset struct {
 		} `json:"metadata"`
 	} `json:"content"`
 	TokenInfo *struct {
-		Symbol    string  `json:"symbol"`
-		Balance   uint64  `json:"balance"`
-		Supply    uint64  `json:"supply"`
-		Decimals  int     `json:"decimals"`
+		Symbol    string `json:"symbol"`
+		Balance   uint64 `json:"balance"`
+		Supply    uint64 `json:"supply"`
+		Decimals  int    `json:"decimals"`
 		PriceInfo *struct {
 			PricePerToken float64 `json:"price_per_token"`
 			TotalPrice    float64 `json:"total_price"`
@@ -52,9 +52,9 @@ type DASAsset struct {
 type DASPortfolioResult struct {
 	Items         []DASAsset `json:"items"`
 	NativeBalance *struct {
-		Lamports     uint64  `json:"lamports"`
-		PricePerSOL  float64 `json:"price_per_sol"`
-		TotalPrice   float64 `json:"total_price"`
+		Lamports    uint64  `json:"lamports"`
+		PricePerSOL float64 `json:"price_per_sol"`
+		TotalPrice  float64 `json:"total_price"`
 	} `json:"nativeBalance,omitempty"`
 	Total int `json:"total"`
 }
@@ -91,7 +91,7 @@ func (d *HeliusDAS) GetPortfolio(ctx context.Context, ownerAddress string) (*DAS
 			"page":         1,
 			"limit":        50,
 			"displayOptions": map[string]any{
-				"showFungible":    true,
+				"showFungible":      true,
 				"showNativeBalance": true,
 			},
 		},

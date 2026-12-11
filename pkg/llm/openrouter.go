@@ -985,7 +985,9 @@ func (c *Client) Chat(ctx context.Context, sessionID, userMsg, contextStr string
 				defer togetherResp.Body.Close()
 				var togetherResult struct {
 					Choices []struct {
-						Message struct{ Content string `json:"content"` } `json:"message"`
+						Message struct {
+							Content string `json:"content"`
+						} `json:"message"`
 					} `json:"choices"`
 				}
 				if jsonErr := json.NewDecoder(togetherResp.Body).Decode(&togetherResult); jsonErr == nil && len(togetherResult.Choices) > 0 {

@@ -13,9 +13,9 @@ type TaskComplexity int
 
 const (
 	ComplexitySimple   TaskComplexity = iota // quick lookup, status check
-	ComplexityModerate                        // analysis, comparison, multi-step
-	ComplexityComplex                         // research, strategy, code generation
-	ComplexityExpert                           // multi-tool orchestration, novel reasoning
+	ComplexityModerate                       // analysis, comparison, multi-step
+	ComplexityComplex                        // research, strategy, code generation
+	ComplexityExpert                         // multi-tool orchestration, novel reasoning
 )
 
 // ClassifyComplexity estimates task complexity from the user's message.

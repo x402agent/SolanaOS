@@ -24,14 +24,14 @@ import (
 
 // remoteSession tracks a single `claude remote-control` server process.
 type remoteSession struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	Workdir   string    `json:"workdir"`
-	PID       int       `json:"pid"`
-	SessionURL string   `json:"session_url,omitempty"`
-	Status    string    `json:"status"`
-	StartedAt time.Time `json:"started_at"`
-	ChatKey   string    `json:"chat_key"`
+	ID         string    `json:"id"`
+	Name       string    `json:"name"`
+	Workdir    string    `json:"workdir"`
+	PID        int       `json:"pid"`
+	SessionURL string    `json:"session_url,omitempty"`
+	Status     string    `json:"status"`
+	StartedAt  time.Time `json:"started_at"`
+	ChatKey    string    `json:"chat_key"`
 }
 
 // remoteControlStore manages active remote-control sessions per chat.

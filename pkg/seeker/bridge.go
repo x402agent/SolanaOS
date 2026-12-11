@@ -218,20 +218,20 @@ func (r *jsonReaderImpl) Read(p []byte) (n int, err error) {
 // SeekerConfig holds configuration for the Seeker agent.
 type SeekerConfig struct {
 	// Android bridge
-	BridgePort int    `json:"bridge_port"`
-	StatsPort  int    `json:"stats_port"`
+	BridgePort int `json:"bridge_port"`
+	StatsPort  int `json:"stats_port"`
 
 	// Agent workspace
 	WorkspacePath string `json:"workspace_path"`
 
 	// Heartbeat
-	HeartbeatPath    string `json:"heartbeat_path"`
+	HeartbeatPath     string        `json:"heartbeat_path"`
 	HeartbeatInterval time.Duration `json:"heartbeat_interval"`
 
 	// Device info (populated at startup)
-	DeviceModel  string `json:"device_model"`
+	DeviceModel    string `json:"device_model"`
 	AndroidVersion string `json:"android_version"`
-	RAM          string `json:"ram"`
+	RAM            string `json:"ram"`
 }
 
 // DefaultSeekerConfig returns Seeker-optimized defaults.

@@ -269,14 +269,14 @@ func (b *BirdeyeClient) GetPriceStatsMultiple(addresses []string, timeframes str
 
 // TokenListOpts configures a token list query.
 type TokenListOpts struct {
-	SortBy         string  // liquidity, volume_24h_usd, price_change_24h_percent, etc.
-	SortType       string  // desc, asc
-	Offset         int
-	Limit          int     // 1-100
-	MinLiquidity   float64
-	MinMarketCap   float64
-	MinVolume24h   float64
-	MinHolder      int
+	SortBy       string // liquidity, volume_24h_usd, price_change_24h_percent, etc.
+	SortType     string // desc, asc
+	Offset       int
+	Limit        int // 1-100
+	MinLiquidity float64
+	MinMarketCap float64
+	MinVolume24h float64
+	MinHolder    int
 }
 
 // GetTokenList returns a paginated list of tokens sorted by the given criteria.
@@ -525,9 +525,9 @@ func (b *BirdeyeClient) GetPairTrades(address string, limit int, txType, sortTyp
 	}
 	var resp struct {
 		Data struct {
-			Items   []PairTradeItem `json:"items"`
-			HasNext bool            `json:"hasNext"`
-			HasNext2 bool           `json:"has_next"`
+			Items    []PairTradeItem `json:"items"`
+			HasNext  bool            `json:"hasNext"`
+			HasNext2 bool            `json:"has_next"`
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(data, &resp); err != nil {
@@ -1238,9 +1238,9 @@ func (b *BirdeyeClient) GetMemeTokenList(sortBy, sortType, source string, offset
 	}
 	var resp struct {
 		Data struct {
-			Items   []MemeTokenListItem `json:"items"`
-			HasNext bool                `json:"hasNext"`
-			HasNext2 bool               `json:"has_next"`
+			Items    []MemeTokenListItem `json:"items"`
+			HasNext  bool                `json:"hasNext"`
+			HasNext2 bool                `json:"has_next"`
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(data, &resp); err != nil {

@@ -23,28 +23,28 @@ const (
 
 // ChannelSession tracks an active conversation session in Honcho.
 type ChannelSession struct {
-	SessionID string
+	SessionID   string
 	ChannelType ChannelType
-	ChannelID string
-	PeerID    string
-	CreatedAt time.Time
+	ChannelID   string
+	PeerID      string
+	CreatedAt   time.Time
 }
 
 // TradingEvent represents a trade action to persist to memory.
 type TradingEvent struct {
-	Exchange    string    `json:"exchange"`
-	Action      string    `json:"action"` // "order", "close", "liquidation"
-	Symbol      string    `json:"symbol"`
-	Side        string    `json:"side"` // "long", "short"
-	Size        float64   `json:"size"`
-	Price       float64   `json:"price"`
-	Leverage    float64   `json:"leverage"`
-	StopLoss    float64   `json:"stop_loss,omitempty"`
-	TakeProfit  float64   `json:"take_profit,omitempty"`
-	PnL         float64   `json:"pnl,omitempty"`
-	Status      string    `json:"status"` // "success", "failed"
-	Error       string    `json:"error,omitempty"`
-	Timestamp   time.Time `json:"timestamp"`
+	Exchange   string    `json:"exchange"`
+	Action     string    `json:"action"` // "order", "close", "liquidation"
+	Symbol     string    `json:"symbol"`
+	Side       string    `json:"side"` // "long", "short"
+	Size       float64   `json:"size"`
+	Price      float64   `json:"price"`
+	Leverage   float64   `json:"leverage"`
+	StopLoss   float64   `json:"stop_loss,omitempty"`
+	TakeProfit float64   `json:"take_profit,omitempty"`
+	PnL        float64   `json:"pnl,omitempty"`
+	Status     string    `json:"status"` // "success", "failed"
+	Error      string    `json:"error,omitempty"`
+	Timestamp  time.Time `json:"timestamp"`
 }
 
 // Vault is the interface for the epistemological memory system.

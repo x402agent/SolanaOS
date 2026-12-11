@@ -30,13 +30,13 @@ type TwilioClient struct {
 
 // CallStatus represents the state of a Twilio call.
 type CallStatus struct {
-	SID        string `json:"sid"`
-	Status     string `json:"status"`
-	From       string `json:"from"`
-	To         string `json:"to"`
-	Duration   string `json:"duration"`
-	StartTime  string `json:"start_time"`
-	Direction  string `json:"direction"`
+	SID       string `json:"sid"`
+	Status    string `json:"status"`
+	From      string `json:"from"`
+	To        string `json:"to"`
+	Duration  string `json:"duration"`
+	StartTime string `json:"start_time"`
+	Direction string `json:"direction"`
 }
 
 // NewTwilioClient creates a client from environment variables.

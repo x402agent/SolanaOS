@@ -50,22 +50,22 @@ type NodeConfig struct {
 // DefaultNodeConfig returns sensible defaults for a headless node.
 func DefaultNodeConfig() NodeConfig {
 	return NodeConfig{
-		BridgeAddr:   "127.0.0.1:18790",
-		StatePath:    DefaultStatePath(),
-		Platform:     detectPlatform(),
-		Version:      "dev",
-		DeviceFamily: detectDeviceFamily(),
-		Caps:         []string{"voiceWake"},
-		SessionKey:   "main",
-		PingInterval: 30 * time.Second,
-		MDNSEnabled:  true,
-		MDNSService:  "_nanoclaw-node._tcp",
-		MDNSDomain:   "local.",
+		BridgeAddr:    "127.0.0.1:18790",
+		StatePath:     DefaultStatePath(),
+		Platform:      detectPlatform(),
+		Version:       "dev",
+		DeviceFamily:  detectDeviceFamily(),
+		Caps:          []string{"voiceWake"},
+		SessionKey:    "main",
+		PingInterval:  30 * time.Second,
+		MDNSEnabled:   true,
+		MDNSService:   "_nanoclaw-node._tcp",
+		MDNSDomain:    "local.",
 		ChatSubscribe: true,
-		TTSEngine:    "none",
-		TTSVoice:     "en-us",
-		TTSRate:      180,
-		TTSCommand:   "espeak-ng",
+		TTSEngine:     "none",
+		TTSVoice:      "en-us",
+		TTSRate:       180,
+		TTSCommand:    "espeak-ng",
 	}
 }
 
