@@ -5,7 +5,8 @@ RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-ini
 RUN elan default leanprover/lean4:v4.34.0 && lean --version
 RUN git init /opt/prover && git -C /opt/prover remote add origin https://github.com/Solizardking/lean-prover.git && git -C /opt/prover fetch --depth 1 origin 63d558844e5f57e4d5025a7ac86c385dc4fddf12 && git -C /opt/prover checkout --detach FETCH_HEAD && pip install --break-system-packages --no-cache-dir /opt/prover
 WORKDIR /work
-COPY SkillPolicy.lean check.py serve.py ./
+COPY lean-toolchain lakefile.toml SkillPolicy.lean check.py serve.py ./
+ENV ELAN_TOOLCHAIN=leanprover/lean4:v4.34.0
 RUN python3 check.py
 RUN useradd --system --uid 10001 proofworker
 USER 10001
