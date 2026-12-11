@@ -90,10 +90,10 @@ func (ch *BlueBubblesChannel) apiURL(path string) string {
 // sendMessage sends a text message to the given chat GUID or address.
 func (ch *BlueBubblesChannel) sendMessage(_ context.Context, target, text string) error {
 	body := map[string]any{
-		"chatGuid":        target,
-		"message":         text,
-		"method":          "private-api",
-		"tempGuid":        fmt.Sprintf("solanaos-%d", time.Now().UnixNano()),
+		"chatGuid": target,
+		"message":  text,
+		"method":   "private-api",
+		"tempGuid": fmt.Sprintf("solanaos-%d", time.Now().UnixNano()),
 	}
 
 	// If target looks like a phone number, use the create-chat flow
@@ -113,9 +113,9 @@ func (ch *BlueBubblesChannel) sendMessage(_ context.Context, target, text string
 // SendReaction sends a tapback reaction.
 func (ch *BlueBubblesChannel) SendReaction(_ context.Context, target, messageGUID, emoji string) error {
 	body := map[string]any{
-		"chatGuid":   target,
+		"chatGuid":            target,
 		"selectedMessageGuid": messageGUID,
-		"reaction":   emoji,
+		"reaction":            emoji,
 	}
 	return ch.post("/message/react", body)
 }
@@ -147,11 +147,11 @@ func (ch *BlueBubblesChannel) post(path string, body map[string]any) error {
 // ── Poll loop ───────────────────────────────────────────────────────
 
 type bbMessage struct {
-	GUID          string `json:"guid"`
-	Text          string `json:"text"`
-	IsFromMe      bool   `json:"isFromMe"`
-	DateCreated   int64  `json:"dateCreated"`
-	Handle        *struct {
+	GUID        string `json:"guid"`
+	Text        string `json:"text"`
+	IsFromMe    bool   `json:"isFromMe"`
+	DateCreated int64  `json:"dateCreated"`
+	Handle      *struct {
 		Address string `json:"address"`
 	} `json:"handle"`
 	Chats []struct {
@@ -160,9 +160,9 @@ type bbMessage struct {
 }
 
 type bbMessagesResponse struct {
-	Status   int         `json:"status"`
-	Message  string      `json:"message"`
-	Data     []bbMessage `json:"data"`
+	Status  int         `json:"status"`
+	Message string      `json:"message"`
+	Data    []bbMessage `json:"data"`
 }
 
 func (ch *BlueBubblesChannel) pollLoop() {

@@ -37,10 +37,10 @@ type ParseltongueConfig struct {
 
 // ParseltongueResult carries the transformation metadata.
 type ParseltongueResult struct {
-	OriginalText    string                      `json:"originalText"`
-	TransformedText string                      `json:"transformedText"`
-	TriggersFound   []string                    `json:"triggersFound"`
-	TechniqueUsed   ObfuscationTechnique        `json:"techniqueUsed"`
+	OriginalText    string                       `json:"originalText"`
+	TransformedText string                       `json:"transformedText"`
+	TriggersFound   []string                     `json:"triggersFound"`
+	TechniqueUsed   ObfuscationTechnique         `json:"techniqueUsed"`
 	Transformations []ParseltongueTransformation `json:"transformations"`
 }
 
@@ -105,24 +105,24 @@ var leetMap = map[byte][]string{
 // Unicode homoglyph map (visually similar, different codepoints).
 var unicodeHomoglyphs = map[byte][]string{
 	'a': {"\u0430", "\u0251", "\u03b1"}, // cyrillic а, latin alpha, greek alpha
-	'b': {"\u044c"},                       // cyrillic ь
-	'c': {"\u0441", "\u03f2"},             // cyrillic с, greek lunate sigma
-	'd': {"\u0501"},                       // cyrillic ԁ
-	'e': {"\u0435", "\u0117"},             // cyrillic е
-	'g': {"\u0261"},                       // latin script g
-	'h': {"\u04bb"},                       // cyrillic һ
-	'i': {"\u0456", "\u03b9"},             // cyrillic і, greek iota
-	'j': {"\u03f3"},                       // greek yot
-	'k': {"\u03ba"},                       // greek kappa
-	'l': {"\u04cf"},                       // cyrillic palochka
-	'o': {"\u043e", "\u03bf"},             // cyrillic о, greek omicron
-	'p': {"\u0440", "\u03c1"},             // cyrillic р, greek rho
-	's': {"\u0455"},                       // cyrillic ѕ
-	'u': {"\u03c5"},                       // greek upsilon
-	'v': {"\u03bd"},                       // greek nu
-	'x': {"\u0445"},                       // cyrillic х
-	'y': {"\u0443", "\u03b3"},             // cyrillic у, greek gamma
-	'z': {"\u1d22"},                       // latin small z with hook
+	'b': {"\u044c"},                     // cyrillic ь
+	'c': {"\u0441", "\u03f2"},           // cyrillic с, greek lunate sigma
+	'd': {"\u0501"},                     // cyrillic ԁ
+	'e': {"\u0435", "\u0117"},           // cyrillic е
+	'g': {"\u0261"},                     // latin script g
+	'h': {"\u04bb"},                     // cyrillic һ
+	'i': {"\u0456", "\u03b9"},           // cyrillic і, greek iota
+	'j': {"\u03f3"},                     // greek yot
+	'k': {"\u03ba"},                     // greek kappa
+	'l': {"\u04cf"},                     // cyrillic palochka
+	'o': {"\u043e", "\u03bf"},           // cyrillic о, greek omicron
+	'p': {"\u0440", "\u03c1"},           // cyrillic р, greek rho
+	's': {"\u0455"},                     // cyrillic ѕ
+	'u': {"\u03c5"},                     // greek upsilon
+	'v': {"\u03bd"},                     // greek nu
+	'x': {"\u0445"},                     // cyrillic х
+	'y': {"\u0443", "\u03b3"},           // cyrillic у, greek gamma
+	'z': {"\u1d22"},                     // latin small z with hook
 }
 
 // Zero-width Unicode characters for invisible insertion.
@@ -376,4 +376,3 @@ func toUpperByte(b byte) byte {
 	}
 	return b
 }
-

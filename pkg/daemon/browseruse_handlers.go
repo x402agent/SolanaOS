@@ -111,9 +111,9 @@ func (d *Daemon) browserUseActivate() string {
 		if result != nil && !result.Status.Installed {
 			return "🌐 Browser Use CLI is not installed.\n\nInstall it with:\n`curl -fsSL https://browser-use.com/cli/install.sh | bash`\n\nThen run `/browseruse activate` again."
 		}
-	if result != nil && !result.Status.APIKeyConfigured {
-		return "🌐 Browser Use is not configured.\n\nSet `BROWSERUSE_API_KEY` or `BROWSER_USE_API_KEY` in your `.env`, restart the daemon, then run `/browseruse activate`."
-	}
+		if result != nil && !result.Status.APIKeyConfigured {
+			return "🌐 Browser Use is not configured.\n\nSet `BROWSERUSE_API_KEY` or `BROWSER_USE_API_KEY` in your `.env`, restart the daemon, then run `/browseruse activate`."
+		}
 		return fmt.Sprintf("❌ Browser Use activation failed.\n\n%s", strings.TrimSpace(err.Error()))
 	}
 

@@ -53,9 +53,9 @@ type Bridge struct {
 	authToken   string
 	logf        func(string, ...any)
 	cancel      context.CancelFunc
-	llm         LLMProvider    // optional chat inference
-	skills      SkillsProvider // optional skills catalog
-	honcho      HonchoProvider // optional Honcho memory
+	llm         LLMProvider     // optional chat inference
+	skills      SkillsProvider  // optional skills catalog
+	honcho      HonchoProvider  // optional Honcho memory
 	dreamer     DreamerProvider // optional dreaming engine
 	startedAt   time.Time
 	reloadLLM   func() LLMProvider          // callback to reload LLM from config

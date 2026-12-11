@@ -15,10 +15,10 @@ import (
 // mirroring the E2B sandbox interface without requiring an E2B API key.
 // Useful for development and CI environments.
 type LocalSandbox struct {
-	mu          sync.Mutex
-	processes   map[string]*localProcess // agentID → process
-	basePort    int
-	nextPort    int
+	mu        sync.Mutex
+	processes map[string]*localProcess // agentID → process
+	basePort  int
+	nextPort  int
 }
 
 type localProcess struct {

@@ -709,7 +709,6 @@ func parseInt(s string) int {
 	return n
 }
 
-
 // ─── Natural language detection for chart/rug/scope ───────────────────────────
 
 var chartNLPrefixes = []string{

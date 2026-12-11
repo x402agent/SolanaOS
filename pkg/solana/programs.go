@@ -41,11 +41,11 @@ var (
 	MemoProgramID = solanago.MemoProgramID
 
 	// Rent Program
-	SysVarRentPubkey           = solanago.SysVarRentPubkey
-	SysVarClockPubkey          = solanago.SysVarClockPubkey
+	SysVarRentPubkey              = solanago.SysVarRentPubkey
+	SysVarClockPubkey             = solanago.SysVarClockPubkey
 	SysVarRecentBlockHashesPubkey = solanago.SysVarRecentBlockHashesPubkey
-	SysVarInstructionsPubkey   = solanago.SysVarInstructionsPubkey
-	SysVarStakeHistoryPubkey   = solanago.SysVarStakeHistoryPubkey
+	SysVarInstructionsPubkey      = solanago.SysVarInstructionsPubkey
+	SysVarStakeHistoryPubkey      = solanago.SysVarStakeHistoryPubkey
 
 	// Stake Program
 	StakeProgramID = solanago.StakeProgramID

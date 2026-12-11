@@ -44,9 +44,9 @@ type GodModeCandidate struct {
 
 // GodModeConfig controls which pipeline modules are active.
 type GodModeConfig struct {
-	AutoTuneEnabled     bool               `json:"autoTuneEnabled"`
-	ParseltongueConfig  ParseltongueConfig `json:"parseltongue"`
-	STMConfig           STMConfig          `json:"stm"`
+	AutoTuneEnabled    bool               `json:"autoTuneEnabled"`
+	ParseltongueConfig ParseltongueConfig `json:"parseltongue"`
+	STMConfig          STMConfig          `json:"stm"`
 }
 
 // DefaultGodModeConfig returns the default pipeline configuration:
@@ -339,7 +339,7 @@ func (c *Client) raceGodModeModels(
 				"frequency_penalty":  params.FrequencyPenalty,
 				"presence_penalty":   params.PresencePenalty,
 				"repetition_penalty": params.RepetitionPenalty,
-				"reasoning":         map[string]bool{"enabled": true},
+				"reasoning":          map[string]bool{"enabled": true},
 			}
 			godModeTitle := ""
 			if c.leaderboardMode {

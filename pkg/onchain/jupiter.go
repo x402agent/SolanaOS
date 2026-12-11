@@ -21,11 +21,11 @@ import (
 
 // JupiterConfig holds Jupiter Ultra API settings.
 type JupiterConfig struct {
-	Endpoint         string // https://api.jup.ag
-	UltraEndpoint    string // https://api.jup.ag/ultra/v1
-	APIKey           string
-	ReferralAccount  string
-	ReferralFeeBps   int
+	Endpoint        string // https://api.jup.ag
+	UltraEndpoint   string // https://api.jup.ag/ultra/v1
+	APIKey          string
+	ReferralAccount string
+	ReferralFeeBps  int
 }
 
 // DefaultJupiterConfig loads from environment.
@@ -117,13 +117,13 @@ func (e *Engine) GetUltraOrder(
 
 // UltraExecuteResponse is the response from POST /ultra/v1/execute.
 type UltraExecuteResponse struct {
-	Status            string  `json:"status"` // "Success" | "Failed"
-	Signature         string  `json:"signature"`
-	Slot              string  `json:"slot"`
-	Code              int     `json:"code"`
-	Error             string  `json:"error"`
-	TotalInputAmount  string  `json:"totalInputAmount"`
-	TotalOutputAmount string  `json:"totalOutputAmount"`
+	Status            string `json:"status"` // "Success" | "Failed"
+	Signature         string `json:"signature"`
+	Slot              string `json:"slot"`
+	Code              int    `json:"code"`
+	Error             string `json:"error"`
+	TotalInputAmount  string `json:"totalInputAmount"`
+	TotalOutputAmount string `json:"totalOutputAmount"`
 }
 
 // ExecuteUltraOrder signs the transaction from GetUltraOrder and submits it

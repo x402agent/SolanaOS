@@ -14,18 +14,18 @@ const (
 
 // Candidate is a vault entry staged during the light phase for potential deep promotion.
 type Candidate struct {
-	ID             string     `json:"id"`
-	Category       string     `json:"category"`
-	Title          string     `json:"title"`
-	Content        string     `json:"content"`
-	Tags           []string   `json:"tags"`
-	Links          []string   `json:"links"`
-	BaseScore      float64    `json:"base_score"`
-	RecallCount    int        `json:"recall_count"`    // approximated from link count
-	UniqueContexts int        `json:"unique_contexts"` // approximated from tag diversity
-	TradeLinked    bool       `json:"trade_linked"`
-	LastSeen       time.Time  `json:"last_seen"`
-	FirstSeen      time.Time  `json:"first_seen"`
+	ID             string    `json:"id"`
+	Category       string    `json:"category"`
+	Title          string    `json:"title"`
+	Content        string    `json:"content"`
+	Tags           []string  `json:"tags"`
+	Links          []string  `json:"links"`
+	BaseScore      float64   `json:"base_score"`
+	RecallCount    int       `json:"recall_count"`    // approximated from link count
+	UniqueContexts int       `json:"unique_contexts"` // approximated from tag diversity
+	TradeLinked    bool      `json:"trade_linked"`
+	LastSeen       time.Time `json:"last_seen"`
+	FirstSeen      time.Time `json:"first_seen"`
 }
 
 // PhaseSignal is a recency-decayed reinforcement boost from the light or REM phase.

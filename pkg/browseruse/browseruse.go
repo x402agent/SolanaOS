@@ -15,22 +15,22 @@ import (
 const binaryName = "browser-use"
 
 type Status struct {
-	Enabled          bool
-	Installed        bool
-	APIKeyConfigured bool
-	Headed           bool
-	Cloud            bool
-	CloudProvider    string
-	ProviderReady    bool
-	BinaryPath       string
-	Home             string
-	Session          string
-	Profile          string
-	Connect          bool
-	CDPURL           string
-	CloudProfileID   string
-	CloudProxy       string
-	CloudTimeoutMin  int
+	Enabled              bool
+	Installed            bool
+	APIKeyConfigured     bool
+	Headed               bool
+	Cloud                bool
+	CloudProvider        string
+	ProviderReady        bool
+	BinaryPath           string
+	Home                 string
+	Session              string
+	Profile              string
+	Connect              bool
+	CDPURL               string
+	CloudProfileID       string
+	CloudProxy           string
+	CloudTimeoutMin      int
 	BrowserbaseProjectID string
 }
 

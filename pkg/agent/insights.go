@@ -14,7 +14,7 @@ import (
 type InsightType string
 
 const (
-	InsightPreference InsightType = "preference"    // user preference ("prefers spot over perps")
+	InsightPreference InsightType = "preference"     // user preference ("prefers spot over perps")
 	InsightCorrection InsightType = "correction"     // user corrected the agent
 	InsightFact       InsightType = "fact"           // durable fact ("BTC address is bc1q...")
 	InsightStrategy   InsightType = "strategy"       // trading strategy insight
@@ -25,12 +25,12 @@ const (
 
 // Insight is a structured observation from a conversation.
 type Insight struct {
-	Type      InsightType `json:"type"`
-	Content   string      `json:"content"`
-	Source    string      `json:"source"`     // "telegram", "cli", "gateway"
-	SessionID string     `json:"session_id"`
-	Timestamp time.Time  `json:"timestamp"`
-	Confidence float64   `json:"confidence"` // 0.0-1.0
+	Type       InsightType `json:"type"`
+	Content    string      `json:"content"`
+	Source     string      `json:"source"` // "telegram", "cli", "gateway"
+	SessionID  string      `json:"session_id"`
+	Timestamp  time.Time   `json:"timestamp"`
+	Confidence float64     `json:"confidence"` // 0.0-1.0
 }
 
 // ExtractInsights scans a message for patterns that indicate durable insights.

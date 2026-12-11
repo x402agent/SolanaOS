@@ -27,15 +27,15 @@ type RegistrationService struct {
 
 // RegistrationFile is the 8004-compatible metadata format pinned to IPFS.
 type RegistrationFile struct {
-	Name         string                `json:"name"`
-	Description  string                `json:"description"`
-	Image        string                `json:"image,omitempty"`
-	ExternalURL  string                `json:"external_url,omitempty"`
-	Services     []RegistrationService `json:"services,omitempty"`
-	Skills       []string              `json:"skills,omitempty"`
-	Domains      []string              `json:"domains,omitempty"`
-	X402Support  bool                  `json:"x402_support,omitempty"`
-	Properties   map[string]any        `json:"properties,omitempty"`
+	Name        string                `json:"name"`
+	Description string                `json:"description"`
+	Image       string                `json:"image,omitempty"`
+	ExternalURL string                `json:"external_url,omitempty"`
+	Services    []RegistrationService `json:"services,omitempty"`
+	Skills      []string              `json:"skills,omitempty"`
+	Domains     []string              `json:"domains,omitempty"`
+	X402Support bool                  `json:"x402_support,omitempty"`
+	Properties  map[string]any        `json:"properties,omitempty"`
 }
 
 // RegistrationFileBuilder constructs a RegistrationFile with defaults.

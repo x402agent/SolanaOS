@@ -33,27 +33,27 @@ type Decision struct {
 
 // AgentConfig holds OODA tuning parameters.
 type AgentConfig struct {
-	MaxTempC   float64 // Critical temp — reduce freq
-	WarnTempC  float64 // Warning temp — increase fan
-	CoolTempC  float64 // Cool enough to overclock
-	MaxFreqMHz int     // Max frequency ceiling
-	MinFreqMHz int     // Min frequency floor
-	MinVoltageMV int   // Minimum safe core voltage floor
-	VoltageStepMV int  // Voltage adjustment step size
-	AutoTune   bool    // Enable automatic freq/fan adjustment
+	MaxTempC      float64 // Critical temp — reduce freq
+	WarnTempC     float64 // Warning temp — increase fan
+	CoolTempC     float64 // Cool enough to overclock
+	MaxFreqMHz    int     // Max frequency ceiling
+	MinFreqMHz    int     // Min frequency floor
+	MinVoltageMV  int     // Minimum safe core voltage floor
+	VoltageStepMV int     // Voltage adjustment step size
+	AutoTune      bool    // Enable automatic freq/fan adjustment
 }
 
 // DefaultAgentConfig returns sensible defaults for Bitaxe Gamma 602.
 func DefaultAgentConfig() AgentConfig {
 	return AgentConfig{
-		MaxTempC:   72,
-		WarnTempC:  65,
-		CoolTempC:  50,
-		MaxFreqMHz: 600,
-		MinFreqMHz: 400,
-		MinVoltageMV: 1060,
+		MaxTempC:      72,
+		WarnTempC:     65,
+		CoolTempC:     50,
+		MaxFreqMHz:    600,
+		MinFreqMHz:    400,
+		MinVoltageMV:  1060,
 		VoltageStepMV: 50,
-		AutoTune:   true,
+		AutoTune:      true,
 	}
 }
 

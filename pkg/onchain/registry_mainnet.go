@@ -279,10 +279,10 @@ func RegisterAgentMainnet(
 // ── Persistence ──────────────────────────────────────────────────────
 
 type mainnetRegistration struct {
-	Result       *MainnetRegistrationResult `json:"result"`
-	Metadata     *RegistrationFile          `json:"metadata"`
-	SavedAt      string                     `json:"saved_at"`
-	Fingerprint  string                     `json:"fingerprint"`
+	Result      *MainnetRegistrationResult `json:"result"`
+	Metadata    *RegistrationFile          `json:"metadata"`
+	SavedAt     string                     `json:"saved_at"`
+	Fingerprint string                     `json:"fingerprint"`
 }
 
 func saveMainnetRegistration(result *MainnetRegistrationResult, metadata *RegistrationFile) error {
@@ -358,26 +358,26 @@ func BuildMainnetConfigFromEnv(
 	skills, domains []string,
 ) MainnetRegistrationConfig {
 	return MainnetRegistrationConfig{
-		Name:        name,
-		Description: description,
-		ImageURL:    imageURL,
-		Version:     version,
-		Cluster:     envOr("AGENT_REGISTRY_CLUSTER", "mainnet-beta"),
-		RPCURL:      envOr("AGENT_REGISTRY_RPC_URL", envOr("HELIUS_RPC_URL", "")),
-		MCPURL:      os.Getenv("AGENT_REGISTRY_MCP_URL"),
-		A2AURL:      os.Getenv("AGENT_REGISTRY_A2A_URL"),
-		SNS:         os.Getenv("AGENT_REGISTRY_SNS"),
-		ENS:         os.Getenv("AGENT_REGISTRY_ENS"),
-		DID:         os.Getenv("AGENT_REGISTRY_DID"),
-		Skills:      skills,
-		Domains:     domains,
-		X402Support: envBool("AGENT_REGISTRY_X402_SUPPORT"),
-		EnableAtom:  envBool("AGENT_REGISTRY_ENABLE_ATOM"),
-		PinataJWT:   envOr("AGENT_REGISTRY_PINATA_JWT", os.Getenv("PINATA_JWT")),
+		Name:              name,
+		Description:       description,
+		ImageURL:          imageURL,
+		Version:           version,
+		Cluster:           envOr("AGENT_REGISTRY_CLUSTER", "mainnet-beta"),
+		RPCURL:            envOr("AGENT_REGISTRY_RPC_URL", envOr("HELIUS_RPC_URL", "")),
+		MCPURL:            os.Getenv("AGENT_REGISTRY_MCP_URL"),
+		A2AURL:            os.Getenv("AGENT_REGISTRY_A2A_URL"),
+		SNS:               os.Getenv("AGENT_REGISTRY_SNS"),
+		ENS:               os.Getenv("AGENT_REGISTRY_ENS"),
+		DID:               os.Getenv("AGENT_REGISTRY_DID"),
+		Skills:            skills,
+		Domains:           domains,
+		X402Support:       envBool("AGENT_REGISTRY_X402_SUPPORT"),
+		EnableAtom:        envBool("AGENT_REGISTRY_ENABLE_ATOM"),
+		PinataJWT:         envOr("AGENT_REGISTRY_PINATA_JWT", os.Getenv("PINATA_JWT")),
 		CollectionPointer: os.Getenv("AGENT_REGISTRY_COLLECTION_POINTER"),
-		SiteURL:      envOr("AGENT_REGISTRY_SITE_URL", "https://seeker.solanaos.net"),
-		DashboardURL: envOr("AGENT_REGISTRY_DASHBOARD_URL", "https://seeker.solanaos.net/dashboard"),
-		PairURL:      envOr("AGENT_REGISTRY_PAIR_URL", "https://seeker.solanaos.net/pair"),
+		SiteURL:           envOr("AGENT_REGISTRY_SITE_URL", "https://seeker.solanaos.net"),
+		DashboardURL:      envOr("AGENT_REGISTRY_DASHBOARD_URL", "https://seeker.solanaos.net/dashboard"),
+		PairURL:           envOr("AGENT_REGISTRY_PAIR_URL", "https://seeker.solanaos.net/pair"),
 	}
 }
 

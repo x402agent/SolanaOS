@@ -10,11 +10,11 @@ import (
 
 // AutoTuneParams holds the full 6-dimension sampling parameter vector.
 type AutoTuneParams struct {
-	Temperature      float64 `json:"temperature"`
-	TopP             float64 `json:"top_p"`
-	TopK             int     `json:"top_k"`
-	FrequencyPenalty float64 `json:"frequency_penalty"`
-	PresencePenalty  float64 `json:"presence_penalty"`
+	Temperature       float64 `json:"temperature"`
+	TopP              float64 `json:"top_p"`
+	TopK              int     `json:"top_k"`
+	FrequencyPenalty  float64 `json:"frequency_penalty"`
+	PresencePenalty   float64 `json:"presence_penalty"`
 	RepetitionPenalty float64 `json:"repetition_penalty"`
 }
 
@@ -299,7 +299,7 @@ func contextLabel(ctx ContextType) string {
 // ════════════════════════════════════════════════════════════════════════
 
 const (
-	emaAlpha            = 0.3  // Weight for new observations
+	emaAlpha            = 0.3 // Weight for new observations
 	maxFeedbackHistory  = 500
 	minSamplesToApply   = 3
 	maxLearnedWeight    = 0.5

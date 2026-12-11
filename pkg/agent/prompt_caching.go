@@ -15,9 +15,9 @@ import (
 // CachedPrompt splits the system prompt into a stable prefix (cacheable)
 // and a dynamic suffix (changes per turn).
 type CachedPrompt struct {
-	StablePrefix string // identity + skills guidance + memory guidance
+	StablePrefix  string // identity + skills guidance + memory guidance
 	DynamicSuffix string // Honcho context + live data + session-specific info
-	PrefixHash   string // SHA-256 of prefix for cache key tracking
+	PrefixHash    string // SHA-256 of prefix for cache key tracking
 }
 
 // BuildCachedPrompt assembles a prompt with a stable cacheable prefix.

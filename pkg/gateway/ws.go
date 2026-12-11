@@ -18,8 +18,8 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/x402agent/Solana-Os-Go/pkg/pumpfun"
 	"github.com/x402agent/Solana-Os-Go/pkg/llm"
+	"github.com/x402agent/Solana-Os-Go/pkg/pumpfun"
 )
 
 // wsUpgrader handles the HTTP → WebSocket upgrade.
@@ -957,10 +957,10 @@ func (b *Bridge) handleWSRequest(ctx context.Context, writeJSON func(map[string]
 		ai := pumpfun.NewAIBotClient(os.Getenv("AIBOT_API_URL"))
 		if err := ai.StartBot(ctx); err != nil {
 			writeJSON(map[string]any{
-				"type":    "res",
-				"id":      id,
-				"ok":      false,
-				"error":   map[string]any{"code": "BOT_ERROR", "message": err.Error()},
+				"type":  "res",
+				"id":    id,
+				"ok":    false,
+				"error": map[string]any{"code": "BOT_ERROR", "message": err.Error()},
 			})
 			break
 		}
@@ -975,10 +975,10 @@ func (b *Bridge) handleWSRequest(ctx context.Context, writeJSON func(map[string]
 		ai := pumpfun.NewAIBotClient(os.Getenv("AIBOT_API_URL"))
 		if err := ai.StopBot(ctx); err != nil {
 			writeJSON(map[string]any{
-				"type":    "res",
-				"id":      id,
-				"ok":      false,
-				"error":   map[string]any{"code": "BOT_ERROR", "message": err.Error()},
+				"type":  "res",
+				"id":    id,
+				"ok":    false,
+				"error": map[string]any{"code": "BOT_ERROR", "message": err.Error()},
 			})
 			break
 		}
@@ -994,10 +994,10 @@ func (b *Bridge) handleWSRequest(ctx context.Context, writeJSON func(map[string]
 		trades, err := ai.Trades(ctx)
 		if err != nil {
 			writeJSON(map[string]any{
-				"type":    "res",
-				"id":      id,
-				"ok":      false,
-				"error":   map[string]any{"code": "BOT_ERROR", "message": err.Error()},
+				"type":  "res",
+				"id":    id,
+				"ok":    false,
+				"error": map[string]any{"code": "BOT_ERROR", "message": err.Error()},
 			})
 			break
 		}
@@ -1013,10 +1013,10 @@ func (b *Bridge) handleWSRequest(ctx context.Context, writeJSON func(map[string]
 		preds, err := ai.Predictions(ctx)
 		if err != nil {
 			writeJSON(map[string]any{
-				"type":    "res",
-				"id":      id,
-				"ok":      false,
-				"error":   map[string]any{"code": "BOT_ERROR", "message": err.Error()},
+				"type":  "res",
+				"id":    id,
+				"ok":    false,
+				"error": map[string]any{"code": "BOT_ERROR", "message": err.Error()},
 			})
 			break
 		}
@@ -1079,10 +1079,10 @@ func (b *Bridge) handleWSRequest(ctx context.Context, writeJSON func(map[string]
 	case "dreaming.sweep":
 		if b.dreamer == nil {
 			writeJSON(map[string]any{
-				"type":    "res",
-				"id":      id,
-				"ok":      false,
-				"error":   map[string]any{"code": "NOT_CONFIGURED", "message": "Dreaming not initialised"},
+				"type":  "res",
+				"id":    id,
+				"ok":    false,
+				"error": map[string]any{"code": "NOT_CONFIGURED", "message": "Dreaming not initialised"},
 			})
 			break
 		}

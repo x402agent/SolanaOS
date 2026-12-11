@@ -40,14 +40,14 @@ type KillSwitchConfig struct {
 // DefaultKillSwitchConfig returns sensible defaults.
 func DefaultKillSwitchConfig() KillSwitchConfig {
 	return KillSwitchConfig{
-		CriticalSOL:         0.01,
-		DeadSOL:             0.005,
-		DeathSpiralPct:      0.05,
-		InitialFundingSOL:   1.0,
+		CriticalSOL:          0.01,
+		DeadSOL:              0.005,
+		DeathSpiralPct:       0.05,
+		InitialFundingSOL:    1.0,
 		MaxConsecutiveLosses: 10,
-		TiltPauseDuration:   1 * time.Hour,
-		MaxDailyDrawdownPct: 0.15,
-		ResurrectionSOL:     0.05,
+		TiltPauseDuration:    1 * time.Hour,
+		MaxDailyDrawdownPct:  0.15,
+		ResurrectionSOL:      0.05,
 	}
 }
 
@@ -70,12 +70,12 @@ type KillSwitchState struct {
 type KillSwitchVerdict string
 
 const (
-	VerdictOK            KillSwitchVerdict = "ok"
-	VerdictTiltPause     KillSwitchVerdict = "tilt_pause"
+	VerdictOK             KillSwitchVerdict = "ok"
+	VerdictTiltPause      KillSwitchVerdict = "tilt_pause"
 	VerdictCircuitBreaker KillSwitchVerdict = "circuit_breaker"
-	VerdictCritical      KillSwitchVerdict = "critical"
-	VerdictDead          KillSwitchVerdict = "dead"
-	VerdictDeathSpiral   KillSwitchVerdict = "death_spiral"
+	VerdictCritical       KillSwitchVerdict = "critical"
+	VerdictDead           KillSwitchVerdict = "dead"
+	VerdictDeathSpiral    KillSwitchVerdict = "death_spiral"
 )
 
 // CheckKillSwitch evaluates whether the agent should continue trading.

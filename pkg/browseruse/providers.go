@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	providerKeyBrowserUse = "browser-use"
+	providerKeyBrowserUse  = "browser-use"
 	providerKeyBrowserbase = "browserbase"
 )
 
@@ -30,12 +30,12 @@ type CloudSession struct {
 }
 
 type ConnectResult struct {
-	Status    Status
-	Session   CloudSession
-	Args      []string
-	Output    string
-	Attached  bool
-	Fallback  bool
+	Status   Status
+	Session  CloudSession
+	Args     []string
+	Output   string
+	Attached bool
+	Fallback bool
 }
 
 type CloseResult struct {
@@ -273,14 +273,14 @@ func providerForKey(key string) cloudProvider {
 
 type browserUseProvider struct{}
 
-func (browserUseProvider) Key() string { return providerKeyBrowserUse }
+func (browserUseProvider) Key() string         { return providerKeyBrowserUse }
 func (browserUseProvider) DisplayName() string { return "Browser Use" }
 func (browserUseProvider) IsConfigured(cfg config.BrowserUseToolConfig) bool {
 	return strings.TrimSpace(cfg.APIKey) != ""
 }
 func (browserUseProvider) CreateSession(ctx context.Context, cfg config.BrowserUseToolConfig, sessionName string) (*CloudSession, error) {
 	payload, err := doJSON(ctx, http.MethodPost, "https://api.browser-use.com/api/v2/browsers", map[string]string{
-		"Content-Type":           "application/json",
+		"Content-Type":          "application/json",
 		"X-Browser-Use-API-Key": strings.TrimSpace(cfg.APIKey),
 	}, map[string]any{}, 30*time.Second)
 	if err != nil {
@@ -304,7 +304,7 @@ func (browserUseProvider) CreateSession(ctx context.Context, cfg config.BrowserU
 }
 func (browserUseProvider) CloseSession(ctx context.Context, cfg config.BrowserUseToolConfig, sessionID string) error {
 	_, err := doJSON(ctx, http.MethodPatch, "https://api.browser-use.com/api/v2/browsers/"+sessionID, map[string]string{
-		"Content-Type":           "application/json",
+		"Content-Type":          "application/json",
 		"X-Browser-Use-API-Key": strings.TrimSpace(cfg.APIKey),
 	}, map[string]any{"action": "stop"}, 10*time.Second)
 	return err
@@ -312,7 +312,7 @@ func (browserUseProvider) CloseSession(ctx context.Context, cfg config.BrowserUs
 
 type browserbaseProvider struct{}
 
-func (browserbaseProvider) Key() string { return providerKeyBrowserbase }
+func (browserbaseProvider) Key() string         { return providerKeyBrowserbase }
 func (browserbaseProvider) DisplayName() string { return "Browserbase" }
 func (browserbaseProvider) IsConfigured(cfg config.BrowserUseToolConfig) bool {
 	return strings.TrimSpace(cfg.BrowserbaseAPIKey) != "" && strings.TrimSpace(cfg.BrowserbaseProjectID) != ""
@@ -367,11 +367,11 @@ func (browserbaseProvider) CreateSession(ctx context.Context, cfg config.Browser
 		ProviderSessionID: body.ID,
 		CDPURL:            body.ConnectURL,
 		Features: map[string]bool{
-			"browserbase":        true,
-			"proxies":            cfg.BrowserbaseProxies,
-			"advanced_stealth":   cfg.BrowserbaseStealth,
-			"keep_alive":         cfg.BrowserbaseKeepAlive,
-			"custom_timeout_ms":  cfg.BrowserbaseTimeoutMS > 0,
+			"browserbase":       true,
+			"proxies":           cfg.BrowserbaseProxies,
+			"advanced_stealth":  cfg.BrowserbaseStealth,
+			"keep_alive":        cfg.BrowserbaseKeepAlive,
+			"custom_timeout_ms": cfg.BrowserbaseTimeoutMS > 0,
 		},
 		CreatedAt: time.Now().UTC(),
 	}, nil

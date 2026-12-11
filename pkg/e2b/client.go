@@ -156,8 +156,8 @@ func (c *Client) RunCode(ctx context.Context, sandboxID, code, language string) 
 			Stderr []string `json:"stderr"`
 		} `json:"logs"`
 		Error *struct {
-			Name    string `json:"name"`
-			Value   string `json:"value"`
+			Name      string `json:"name"`
+			Value     string `json:"value"`
 			Traceback string `json:"traceback"`
 		} `json:"error"`
 	}

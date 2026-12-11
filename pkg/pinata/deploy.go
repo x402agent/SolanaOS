@@ -70,7 +70,7 @@ type DeployConfig struct {
 	MeshSync          bool   // Auto-distribute registration to mesh nodes
 
 	// Convex tracking
-	ConvexURL      string
+	ConvexURL       string
 	ConvexDeployKey string
 
 	// Node.js helper (for SDK operations not available in Go)
@@ -86,15 +86,15 @@ type DeployResult struct {
 	ImageURI    string `json:"image_uri,omitempty"`
 
 	// On-chain (8004)
-	AssetAddress     string `json:"asset_address,omitempty"`
-	RegistrationTx   string `json:"registration_tx,omitempty"`
-	TransferTx       string `json:"transfer_tx,omitempty"`
+	AssetAddress   string `json:"asset_address,omitempty"`
+	RegistrationTx string `json:"registration_tx,omitempty"`
+	TransferTx     string `json:"transfer_tx,omitempty"`
 
 	// On-chain (Metaplex)
-	MetaplexAsset        string `json:"metaplex_asset,omitempty"`
-	MetaplexIdentityPDA  string `json:"metaplex_identity_pda,omitempty"`
-	MetaplexExecutivePDA string `json:"metaplex_executive_pda,omitempty"`
-	MetaplexDelegatePDA  string `json:"metaplex_delegate_pda,omitempty"`
+	MetaplexAsset          string `json:"metaplex_asset,omitempty"`
+	MetaplexIdentityPDA    string `json:"metaplex_identity_pda,omitempty"`
+	MetaplexExecutivePDA   string `json:"metaplex_executive_pda,omitempty"`
+	MetaplexDelegatePDA    string `json:"metaplex_delegate_pda,omitempty"`
 	MetaplexRegistrationTx string `json:"metaplex_registration_tx,omitempty"`
 
 	// Pinata tracking
@@ -360,14 +360,14 @@ func (d *Deployer) registerViaConvex(ctx context.Context, cfg DeployConfig, part
 
 func (d *Deployer) trackInConvex(ctx context.Context, cfg DeployConfig, result *DeployResult) error {
 	payload := map[string]any{
-		"pinataId":      result.PinataFileID,
-		"cid":           result.MetadataCID,
-		"name":          fmt.Sprintf("%s-metadata.json", cfg.Name),
-		"size":          0,
-		"network":       "private",
-		"solanaWallet":  cfg.WalletAddress,
-		"githubUser":    cfg.GitHubUser,
-		"deviceId":      cfg.DeviceID,
+		"pinataId":     result.PinataFileID,
+		"cid":          result.MetadataCID,
+		"name":         fmt.Sprintf("%s-metadata.json", cfg.Name),
+		"size":         0,
+		"network":      "private",
+		"solanaWallet": cfg.WalletAddress,
+		"githubUser":   cfg.GitHubUser,
+		"deviceId":     cfg.DeviceID,
 		"keyvalues": map[string]string{
 			"type":          "agent-deployment",
 			"agent_name":    cfg.Name,
@@ -422,14 +422,14 @@ func mergeOnChainResult(dst *DeployResult, src *onChainResult) {
 // MetaplexNFTMetadata is the Metaplex-compatible NFT metadata format.
 // Can be pinned to Private IPFS and used as the NFT URI.
 type MetaplexNFTMetadata struct {
-	Name                 string                `json:"name"`
-	Symbol               string                `json:"symbol,omitempty"`
-	Description          string                `json:"description"`
-	Image                string                `json:"image"`
-	ExternalURL          string                `json:"external_url,omitempty"`
-	AnimationURL         string                `json:"animation_url,omitempty"`
-	Attributes           []MetaplexAttribute   `json:"attributes,omitempty"`
-	Properties           *MetaplexProperties   `json:"properties,omitempty"`
+	Name         string              `json:"name"`
+	Symbol       string              `json:"symbol,omitempty"`
+	Description  string              `json:"description"`
+	Image        string              `json:"image"`
+	ExternalURL  string              `json:"external_url,omitempty"`
+	AnimationURL string              `json:"animation_url,omitempty"`
+	Attributes   []MetaplexAttribute `json:"attributes,omitempty"`
+	Properties   *MetaplexProperties `json:"properties,omitempty"`
 	// 8004 extension fields
 	Services             []RegistrationService `json:"services,omitempty"`
 	AgentRegistryVersion string                `json:"agent_registry_version,omitempty"`
@@ -457,10 +457,10 @@ type MetaplexFile struct {
 // This can be used for both 8004 registration URIs and standalone NFT minting.
 func BuildNFTMetadata(cfg DeployConfig, imageCID string) *MetaplexNFTMetadata {
 	meta := &MetaplexNFTMetadata{
-		Name:        cfg.Name,
-		Symbol:      cfg.Symbol,
-		Description: cfg.Description,
-		ExternalURL: cfg.ExternalURL,
+		Name:                 cfg.Name,
+		Symbol:               cfg.Symbol,
+		Description:          cfg.Description,
+		ExternalURL:          cfg.ExternalURL,
 		AgentRegistryVersion: "8004-v0.8",
 	}
 

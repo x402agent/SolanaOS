@@ -26,8 +26,8 @@ type MeshNode struct {
 	IP         string `json:"ip"`
 	OS         string `json:"os"`
 	Online     bool   `json:"online"`
-	IsBLE      bool   `json:"is_ble"`       // Connected via Bluetooth LE
-	IsSeeker   bool   `json:"is_seeker"`    // Solana Seeker device
+	IsBLE      bool   `json:"is_ble"`    // Connected via Bluetooth LE
+	IsSeeker   bool   `json:"is_seeker"` // Solana Seeker device
 	LastSeen   int64  `json:"last_seen"`
 	SyncStatus string `json:"sync_status"` // "synced", "pending", "error"
 }
@@ -81,10 +81,10 @@ func (m *MeshSync) DiscoverTailscaleNodes() ([]MeshNode, error) {
 
 	var status struct {
 		Peer map[string]struct {
-			HostName  string   `json:"HostName"`
+			HostName     string   `json:"HostName"`
 			TailscaleIPs []string `json:"TailscaleIPs"`
-			OS        string   `json:"OS"`
-			Online    bool     `json:"Online"`
+			OS           string   `json:"OS"`
+			Online       bool     `json:"Online"`
 		} `json:"Peer"`
 		Self struct {
 			HostName     string   `json:"HostName"`

@@ -1,0 +1,41 @@
+{
+  "schema": "solanaos.observed-kernel-evidence.v1",
+  "scope": "fixed policy model only",
+  "origin": "Observed Railway build log, unsigned",
+  "worker_repository": "Solizardking/lean-prover",
+  "worker_revision": "84012fc64d64e56fef2a682e6fa15ebfb7423b0a",
+  "source_sha256": "75965e85c17cd14d00eced8521e78d9ca721b19bfdea23fcbda0a199eb39b35e",
+  "source_git_blob": "2ebc76f278100b30c6beb7cd115874b5d3d160b7",
+  "prover_revision": "ea625c31b00e24c18871044ed5f649e4f8f76d70",
+  "kernel_check": "passed",
+  "lean_version": "Lean 4.34.0",
+  "required_theorems": [
+    "ClawdSkills.attestation_unsigned_only",
+    "ClawdSkills.no_deploy",
+    "ClawdSkills.no_disclose",
+    "ClawdSkills.no_pay",
+    "ClawdSkills.no_sign",
+    "ClawdSkills.no_submit",
+    "ClawdSkills.paper_only",
+    "ClawdSkills.proof_local_only",
+    "ClawdSkills.sandbox_only"
+  ],
+  "audited_declarations": 39,
+  "axioms": {
+    "propext": 23
+  },
+  "source_holes": 0,
+  "sorry_warnings": 0,
+  "user_axioms": [],
+  "native": [],
+  "with_sorry": [],
+  "assumptions": [
+    "the Lean 4 kernel and toolchain leanprover/lean4:v4.34.0 (Lean 4.34.0) are sound",
+    "only the axioms listed are assumed: propext",
+    "the theorem statements say what you intend (the proof is checked; the spec is not)"
+  ],
+  "runtime_refinement": "not_checked",
+  "attestation": "not_submitted",
+  "certifies_skill": false,
+  "authorizes_execution": false
+}

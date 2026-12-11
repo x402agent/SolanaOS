@@ -15,8 +15,8 @@ import (
 
 const (
 	e2bAPI          = "https://api.e2b.dev"
-	e2bTemplate     = "base"        // minimal sandbox
-	e2bTimeout      = 600           // 10 minutes
+	e2bTemplate     = "base" // minimal sandbox
+	e2bTimeout      = 600    // 10 minutes
 	deployedAPIPort = "8420"
 )
 
@@ -30,12 +30,12 @@ type Deployer struct {
 
 // Deployment tracks a running sandbox deployment.
 type Deployment struct {
-	SandboxID  string    `json:"sandbox_id"`
-	AgentID    string    `json:"agent_id"`
-	APIURL     string    `json:"api_url"`
-	Status     string    `json:"status"` // "deploying", "running", "stopped"
-	CreatedAt  time.Time `json:"created_at"`
-	ExpiresAt  time.Time `json:"expires_at"`
+	SandboxID string    `json:"sandbox_id"`
+	AgentID   string    `json:"agent_id"`
+	APIURL    string    `json:"api_url"`
+	Status    string    `json:"status"` // "deploying", "running", "stopped"
+	CreatedAt time.Time `json:"created_at"`
+	ExpiresAt time.Time `json:"expires_at"`
 }
 
 // NewDeployer creates an E2B deployer.
