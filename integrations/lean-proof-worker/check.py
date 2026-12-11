@@ -11,7 +11,7 @@ expected = {
         "paper_only", "sandbox_only", "attestation_unsigned_only", "proof_local_only"
     )
 }
-subprocess.run(["lean", "+leanprover/lean4:v4.34.0", "--wfail", str(source)], check=True)
+subprocess.run(["lean", "+leanprover/lean4:v4.34.0", "-DwarningAsError=true", str(source)], check=True)
 subprocess.run(["lean-prover", "verify", str(source), "--json", "verdict.json"], check=True)
 v = json.loads(Path("verdict.json").read_text())
 if (v.get("verified") is not True or v.get("build_ok") is not True
