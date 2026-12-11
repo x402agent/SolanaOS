@@ -1,0 +1,21 @@
+name: Reviewed hosted prover bridge
+on:
+  pull_request:
+    paths:
+      - 'integrations/lean-proof-worker/**'
+      - '.github/workflows/hosted-prover-bridge.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'integrations/lean-proof-worker/**'
+      - '.github/workflows/hosted-prover-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test reviewed fixture bridge (no network calls or credentials)
+        working-directory: integrations/lean-proof-worker
+        run: python3 -m unittest -v test_hosted_check
