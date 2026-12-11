@@ -12,11 +12,23 @@
 #   2. Builds the `solanaos` binary
 #   3. Creates ~/.solanaos/ workspace
 #   4. Optionally builds and installs the web console
-#   5. Generates an agentic wallet
+#   5. Leaves wallet creation and service startup to the operator
 #   6. Prints next steps
 # ═══════════════════════════════════════════════════════════════════
 
 set -euo pipefail
+umask 077
+
+for arg in "$@"; do
+  case "$arg" in
+    --help|-h)
+      printf 'Usage: bash install.sh [--with-web] [--dir=PATH]\n\nBuild and install locally; no services or signing keys are started.\n'
+      exit 0
+      ;;
+    --with-web|--dir=?*) ;;
+    *) printf 'Unknown or invalid argument: %s\n' "$arg" >&2; exit 1 ;;
+  esac
+done
 
 GREEN='\033[38;2;20;241;149m'
 PURPLE='\033[38;2;153;69;255m'
@@ -66,10 +78,10 @@ echo -e "${PURPLE}╚═══════════════════�
 echo ""
 
 WITH_WEB=false
-INSTALL_DIR="${SOLANAOS_DIR:-${SOLANAOS_DIR:-$HOME/solanaos}}"
+INSTALL_DIR="${SOLANAOS_DIR:-$HOME/solanaos}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
 LOCAL_SOURCE=false
-REPO_URL="${SOLANAOS_REPO_URL:-${SOLANAOS_REPO_URL:-https://github.com/x402agent/SolanaOS.git}}"
+REPO_URL="${SOLANAOS_REPO_URL:-https://github.com/x402agent/SolanaOS.git}"
 
 for arg in "$@"; do
   case "$arg" in
@@ -89,13 +101,15 @@ fi
 if ! $LOCAL_SOURCE; then
   check_cmd git
 fi
+if $WITH_WEB; then
+  check_cmd npm
+fi
 
 LOCAL_GOMODCACHE_DEFAULT="${INSTALL_DIR}/.cache/gomod"
 export GOMODCACHE="${GOMODCACHE:-$LOCAL_GOMODCACHE_DEFAULT}"
 export GOPROXY="${GOPROXY:-$HOST_GOPROXY_DEFAULT}"
 
 info "Go: $("$GO_BIN" version | awk '{print $3}')"
-mkdir -p "$GOCACHE" "$GOTMPDIR" "$GOMODCACHE"
 dim "Using GOCACHE=$GOCACHE"
 dim "Using GOTMPDIR=$GOTMPDIR"
 dim "Using GOMODCACHE=$GOMODCACHE"
@@ -114,21 +128,22 @@ else
   cd "$INSTALL_DIR"
 fi
 
+INSTALL_DIR="$(pwd -P)"
+mkdir -p "$GOCACHE" "$GOTMPDIR" "$GOMODCACHE"
+
 info "Building SolanaOS binary..."
 mkdir -p build
-"$GO_BIN" build -ldflags="-s -w" -o build/solanaos . 2>&1
-ln -sf solanaos build/solanaos
+"$GO_BIN" build -trimpath -ldflags="-s -w" -o build/solanaos . 2>&1
 
 BINARY="$INSTALL_DIR/build/solanaos"
 SIZE=$(du -h "$BINARY" | awk '{print $1}')
 info "Built: $BINARY ($SIZE)"
 
-WORKSPACE="$HOME/.solanaos"
+WORKSPACE="${SOLANAOS_HOME:-$HOME/.solanaos}"
 BIN_DIR="$WORKSPACE/bin"
 mkdir -p "$WORKSPACE/workspace/vault" "$WORKSPACE/wallet" "$BIN_DIR"
 install -m 755 "$BINARY" "$BIN_DIR/solanaos"
-ln -sf "$BIN_DIR/solanaos" "$BIN_DIR/solanaos"
-info "Installed CLI at $BIN_DIR/solanaos (also: solanaos)"
+info "Installed CLI at $BIN_DIR/solanaos"
 
 if [ ! -f "$INSTALL_DIR/.env" ] && [ -f "$INSTALL_DIR/.env.example" ]; then
   cp "$INSTALL_DIR/.env.example" "$INSTALL_DIR/.env"
@@ -146,25 +161,19 @@ if [ -f "$INSTALL_DIR/scripts/write-connect-bundle.sh" ]; then
   dim "Connect bundle: $CONNECT_BUNDLE"
 fi
 
-if [ -x "$BIN_DIR/solanaos" ]; then
-  "$BIN_DIR/solanaos" gateway setup-code >/dev/null 2>&1 || true
-fi
-
 info "Building Agent Wallet service..."
 AGENT_WALLET_BINARY="$INSTALL_DIR/build/agent-wallet"
-"$GO_BIN" build -ldflags="-s -w" -o "$AGENT_WALLET_BINARY" \
-  "$INSTALL_DIR/services/agent-wallet/cmd" 2>&1 \
-  && install -m 755 "$AGENT_WALLET_BINARY" "$BIN_DIR/agent-wallet" \
-  && info "Installed agent-wallet at $BIN_DIR/agent-wallet" \
-  || warn "agent-wallet build failed — run: make build-agent-wallet"
+"$GO_BIN" build -trimpath -ldflags="-s -w" -o "$AGENT_WALLET_BINARY" \
+  "$INSTALL_DIR/services/agent-wallet/cmd" 2>&1
+install -m 755 "$AGENT_WALLET_BINARY" "$BIN_DIR/agent-wallet"
+info "Installed agent-wallet at $BIN_DIR/agent-wallet"
 
 info "Building Gateway API..."
 GATEWAY_API_BINARY="$INSTALL_DIR/build/gateway-api"
-"$GO_BIN" build -ldflags="-s -w" -o "$GATEWAY_API_BINARY" \
-  "$INSTALL_DIR/cmd/gateway-api" 2>&1 \
-  && install -m 755 "$GATEWAY_API_BINARY" "$BIN_DIR/solanaos-gateway" \
-  && info "Installed solanaos-gateway at $BIN_DIR/solanaos-gateway" \
-  || warn "gateway-api build failed — run: make build-gateway-api"
+"$GO_BIN" build -trimpath -ldflags="-s -w" -o "$GATEWAY_API_BINARY" \
+  "$INSTALL_DIR/cmd/gateway-api" 2>&1
+install -m 755 "$GATEWAY_API_BINARY" "$BIN_DIR/solanaos-gateway"
+info "Installed solanaos-gateway at $BIN_DIR/solanaos-gateway"
 
 if command -v npm >/dev/null 2>&1 && [ -f "$INSTALL_DIR/mcp-server/package.json" ]; then
   info "Building SolanaOS MCP server..."
@@ -175,40 +184,27 @@ else
   dim "Skipping MCP server build (npm not found or mcp-server/ missing)"
 fi
 
-info "Initializing local signing keys (dev + trade)..."
-SIGNERS_DIR="$HOME/.solanaos/signers"
-mkdir -p "$SIGNERS_DIR"
-# Run with --help to trigger key init without starting the server
-"$AGENT_WALLET_BINARY" >/dev/null 2>&1 &
-INIT_PID=$!
-sleep 2
-kill $INIT_PID 2>/dev/null || true
-if ls "$SIGNERS_DIR"/*.enc >/dev/null 2>&1; then
-  for f in "$SIGNERS_DIR"/*.enc; do
-    mode="$(basename "$f" .enc)"
-    dim "  $mode key: $f"
-  done
-else
-  dim "Keys will be generated on first start (run: agent-wallet)"
-fi
-
-info "Checking agentic wallet..."
-"$BINARY" solana wallet >/dev/null 2>&1 || warn "Wallet check skipped (add HELIUS_RPC_URL to .env)"
+dim "No services started or wallets generated during installation."
+warn "Set a strong VAULT_PASSPHRASE before starting agent-wallet; do not use its default passphrase."
 
 if $WITH_WEB; then
   info "Building SolanaOS web backend..."
   "$GO_BIN" build -ldflags="-s -w" -o build/solanaos-web ./web/backend 2>&1
-  ln -sf solanaos-web build/solanaos-web
   WEB_BINARY="$INSTALL_DIR/build/solanaos-web"
   install -m 755 "$WEB_BINARY" "$BIN_DIR/solanaos-web"
-  ln -sf "$BIN_DIR/solanaos-web" "$BIN_DIR/solanaos-web"
-  info "Installed web launcher at $BIN_DIR/solanaos-web (also: solanaos-web)"
+  info "Installed web launcher at $BIN_DIR/solanaos-web"
 
   if command -v npm >/dev/null 2>&1; then
     info "Building web console..."
     cd "$INSTALL_DIR/web/frontend"
-    npm install --silent 2>/dev/null
-    npm run build 2>/dev/null
+    if [ -f package-lock.json ]; then
+      npm ci --no-audit --no-fund
+    else
+      npm install --no-audit --no-fund
+    fi
+    npm run build
+    mkdir -p "$WORKSPACE/web/frontend"
+    cp -R dist "$WORKSPACE/web/frontend/"
     info "Web console built at web/frontend/dist/"
     dim "Run locally: $BIN_DIR/solanaos-web --no-browser"
     dim "Preview frontend only: cd web/frontend && npm run dev"
@@ -240,7 +236,7 @@ echo -e "    ${GREEN}./build/solanaos version${RESET}              ${DIM}# Verif
 echo -e "    ${GREEN}$BIN_DIR/solanaos version${RESET}            ${DIM}# Run from anywhere${RESET}"
 echo -e "    ${GREEN}./build/solanaos solana health${RESET}        ${DIM}# Check mainnet${RESET}"
 echo -e "    ${GREEN}./build/solanaos ooda --sim${RESET}           ${DIM}# Simulated trading${RESET}"
-echo -e "    ${GREEN}./build/solanaos daemon${RESET}               ${DIM}# Full autonomous agent${RESET}"
+echo -e "    ${GREEN}OODA_MODE=simulated ./build/solanaos daemon --no-ooda${RESET} ${DIM}# Agent without autonomous trading${RESET}"
 echo -e "    ${GREEN}./build/agent-wallet${RESET}                  ${DIM}# Agent wallet API + local signing keys${RESET}"
 echo -e "    ${GREEN}./build/gateway-api${RESET}                   ${DIM}# Standalone gateway (port 18790)${RESET}"
 echo -e "    ${GREEN}bash start.sh${RESET}                         ${DIM}# Start all services (wallet + daemon + mcp)${RESET}"

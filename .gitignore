@@ -10,7 +10,7 @@ pkg/nanobot/ui/assets/
 *.dll
 *.so
 *.dylib
-
+.env
 # ── Environment / Secrets ─────────────────────────────────────────────
 .env
 .env.*

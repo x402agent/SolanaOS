@@ -1,18 +1,18 @@
 # SolanaOS Daemon
 
-**The first agentic operating system for on-chain finance.**
+**A Go agent runtime for Solana, operator tools, and connected services.**
 
-SolanaOS is not a trading bot. It is an autonomous, multi-modal AI agent runtime that operates across Telegram, X/Twitter, iMessage, voice calls, browser automation, hardware miners, and mobile phones — all from a single compiled Go binary under 10MB that boots in under one second.
+SolanaOS brings messaging, an OODA trading loop, memory, wallet tooling, hardware integrations, and a web control console into one repository. The CLI and daemon are Go binaries; the optional console uses a separate Go backend and a built React frontend. MCP and some registry tools require Node.js.
 
-It trades perpetuals on Hyperliquid, swaps tokens on Jupiter, launches coins on pump.fun, controls your Chrome browser, runs cloud sandboxes, speaks and listens through Twilio calls, mines Bitcoin on a Bitaxe, raises a virtual pet whose mood reflects your P&L, remembers everything you tell it, and reasons about its own decisions using a persistent memory graph — all while running on a Raspberry Pi, an NVIDIA Orin Nano, a Solana Seeker phone, or your MacBook.
+Integrations include Hyperliquid, Jupiter, pump.fun, browser automation, Telegram, voice providers, and Bitaxe miners. Each needs its own configuration, permissions, and, where applicable, external service or hardware. A successful install or healthy web process does not establish that those integrations can execute trades or deliver messages.
 
-No Python. No Node.js. No Docker. One binary. Zero cloud dependency.
+Start with simulated trading and explicitly enable only the integrations you intend to use. The Fly configuration starts the daemon with `--no-ooda` and `OODA_MODE=simulated`; it does not enable autonomous trading.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │  SolanaOS Computer · Operator-Grade Solana Runtime                   │
 │  Powered by SolanaOS · Go Runtime · x402 Protocol                    │
-│  Autonomous Trading Intelligence · <10MB · Boots in <1s              │
+│  Local-first runtime · Optional web console · Explicit integrations  │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -404,8 +404,8 @@ The daemon also handles free-text messages without any slash command:
 
 ## What Makes SolanaOS Different
 
-### 1. Single Binary, Zero Dependencies
-No Docker. No Python. No Node.js runtime. The daemon compiles to a single Go binary under 10MB. It boots in under one second on ARM64 hardware. It runs on a Raspberry Pi, an NVIDIA Orin Nano, a Solana Seeker phone, or an M-series Mac.
+### 1. Compiled Go Core
+The daemon compiles to a Go executable. Build size and startup time depend on platform, dependencies, and configuration; no fixed size or timing is guaranteed here. The web frontend, MCP tools, and external integrations have additional dependencies. The Fly image builds and bundles those web assets separately.
 
 ### 2. The Pet Feels Your P&L
 The TamaGOchi companion is not a gimmick. It maps real trading metrics to emotional states in real time. When you are on a 5-win streak, the pet is ecstatic and the hardware LED glows gold. When you hit 3 consecutive losses, it turns sad and the LED goes red. The pet evolves through 6 life stages based on cumulative trade count and win rate. It is the only trading system where your agent has feelings about its own performance.
@@ -438,25 +438,96 @@ Type `/pa go to coingecko and find the top 5 trending tokens` in Telegram. The P
 
 ## Running the Daemon
 
-```bash
-# Build
-go build -o solanaos .
+### Install Locally
 
-# Start (loads .env.local automatically)
-./solanaos daemon
+Run from the repository root. Install Go at the version required by `go.mod` or newer. Node.js and npm are required for `--with-web` and the optional MCP build.
+
+```bash
+bash install.sh --help
+bash install.sh --with-web
+export PATH="${SOLANAOS_HOME:-$HOME/.solanaos}/bin:$PATH"
+solanaos version
 ```
+
+The installer builds the CLI, Agent Wallet service, and standalone Gateway API. A required Go build failure stops installation. When npm is available, it also attempts the optional MCP build and reports failures. `--with-web` builds the backend and frontend and installs frontend assets under `$SOLANAOS_HOME/web/frontend/dist` (default `~/.solanaos/web/frontend/dist`) so the installed web executable can find them outside the checkout.
+
+The installer uses its own checkout when run there. Outside a checkout, `--dir=PATH` or `SOLANAOS_DIR` selects the clone destination, and `SOLANAOS_REPO_URL` overrides the source. Go's module cache is created after cloning. Existing `.env` and workspace configuration are preserved. Installation is not transactional: if a later build fails, earlier installed components remain.
+
+Installation does not start services, generate signing keys, create a wallet, or submit transactions. Configure a strong `VAULT_PASSPHRASE` before deliberately starting `agent-wallet`: its current runtime includes a fallback passphrase and must not be treated as securely configured without your own secret. Do not share private keys or put them in this document, Git, terminal transcripts, or images.
+
+### Start Deliberately
+
+```bash
+cd /path/to/SolanaOS
+solanaos onboard
+
+# Agent runtime without autonomous trading
+OODA_MODE=simulated solanaos daemon --no-ooda
+
+# Or run the OODA loop explicitly in simulation
+solanaos ooda --sim
+
+# In a separate terminal, serve the console on loopback
+solanaos-web --bind loopback --no-browser --port 18800
+```
+
+The console is at `http://127.0.0.1:18800/app/`. Run from the checkout to pick up its environment files; configuration otherwise lives at `$SOLANAOS_CONFIG` or `$SOLANAOS_HOME/config.json`. The web process is not the daemon and does not itself prove the OODA loop is running. `solanaos daemon` without `--no-ooda` starts OODA using the configured mode; the underlying default configuration is live, so set `OODA_MODE=simulated` explicitly during evaluation. Simulation is not a blanket prohibition on every manual wallet or trading command.
+
+### Deploy to Fly
+
+`fly.toml` uses `Dockerfile.fly` and `scripts/fly-start.sh`. It runs the daemon and web console together on one Machine with a persistent `solanaos_data` volume mounted at `/data`. The console listens on `0.0.0.0:18800` behind Fly HTTPS. The raw native gateway is disabled and has no public service mapping by default; it is not a WebSocket endpoint for a browser.
+
+Before deploying, choose your own app name instead of `my-solanaos`, create a volume in the same Region as the app, and set a stable console authentication secret using Fly's secret management. These commands create billable resources and deploy code; run them only when ready:
+
+```bash
+fly apps create YOUR_APP
+fly volumes create solanaos_data --app YOUR_APP --region iad --size 10
+# Import GATEWAY_AUTH_TOKEN and VAULT_PASSPHRASE from a secure local file.
+# Add provider/channel secrets only for integrations you enable.
+fly secrets import --app YOUR_APP < /secure/path/solanaos-fly.env
+fly deploy --config fly.toml --app YOUR_APP --remote-only
+fly status --app YOUR_APP
+fly checks list --app YOUR_APP
+fly logs --app YOUR_APP
+```
+
+`GATEWAY_AUTH_TOKEN` must be a strong, unique random secret. Open `https://YOUR_APP.fly.dev/app/` and enter it in the login form. Do not place the token in the URL. Startup fails before launching services if the required token is absent. Password mode is also supported with `GATEWAY_AUTH_MODE=password` and `GATEWAY_AUTH_PASSWORD`. The deployment helper `scripts/fly-deploy.sh daemon --app YOUR_APP` imports those authentication variables and `VAULT_PASSPHRASE` from the selected environment file along with provider settings.
+
+Only `GET /health` and `HEAD /health` bypass console authentication. They disclose a minimal process-liveness response; `/api/health`, configuration, and other API routes remain protected. Fly checks `/health` before routing traffic. Liveness does not verify provider credentials, RPC availability, trading execution, wallet funding, or Telegram delivery.
+
+The launcher creates a private, noninteractive config on first boot, does not overwrite existing config, and stops sibling processes if any supervised service exits. It runs as the image's non-root user and writes runtime data under `/data/solanaos`, not `/root`. Back up the volume and test restore procedures before relying on it for wallet or memory storage. The single-Machine configuration is not high availability.
+
+To opt into simulated autonomous cycles, remove `--no-ooda` from `SOLANAOS_DAEMON_FLAGS` while retaining `OODA_MODE=simulated`. Enabling live mode is a separate operator decision requiring a funded wallet, risk limits, and verified execution; it is not part of installing or deploying the console.
+
+### Validate and Troubleshoot
+
+```bash
+node --test scripts/runtime.test.mjs
+go test ./web/backend -run TestGatewayHealthDoesNotExposeProtectedRoutes
+fly config validate --config fly.toml
+```
+
+- **Installer reports a symlink loop:** older installers replaced the build executable with a link to itself. Remove only the broken link after inspecting it, then rerun the corrected installer.
+- **Frontend build cannot find docs:** the source is `docs/docs-site`; the docs sync script and Docker build must use that same directory.
+- **Machine exits immediately:** check logs for a missing auth secret, unwritable persistent storage, invalid config, or a child process exit.
+- **API returns 401:** authenticate with the configured token or password; do not turn off authentication on a public console.
+- **UI is healthy but no trades or messages appear:** confirm daemon logs and integration settings. OODA is intentionally disabled in the supplied Fly configuration.
 
 ### Environment Variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `LLM_PROVIDER` | Yes | `anthropic`, `openrouter`, `xai`, or `ollama` |
+| `LLM_PROVIDER` | For AI features | `anthropic`, `openrouter`, `xai`, or `ollama` |
 | `ANTHROPIC_API_KEY` | For anthropic | API key (or `sk-local` for local proxy) |
 | `ANTHROPIC_BASE_URL` | For local | `http://localhost:4000` for local model |
-| `TELEGRAM_BOT_TOKEN` | Yes | Telegram bot token |
-| `TELEGRAM_ID` | Yes | Your Telegram user ID (access control) |
-| `HELIUS_RPC_URL` | Yes | Solana RPC endpoint |
-| `SOLANA_PRIVATE_KEY` | Yes | Agent wallet private key |
+| `TELEGRAM_BOT_TOKEN` | For Telegram | Telegram bot token |
+| `TELEGRAM_ID` | For Telegram | Your Telegram user ID (access control) |
+| `HELIUS_RPC_URL` | For Helius | Solana RPC endpoint; Solana Tracker configuration is another supported path |
+| `SOLANAOS_HOME` | Optional | Persistent runtime directory; defaults to `~/.solanaos` locally |
+| `SOLANAOS_CONFIG` | Optional | Config JSON path; defaults to `$SOLANAOS_HOME/config.json` |
+| `OODA_MODE` | Set for evaluation | Use `simulated`; not a global block on manual trades |
+| `GATEWAY_AUTH_TOKEN` | For Fly token auth | Stable console login token, stored as a Fly secret |
+| `VAULT_PASSPHRASE` | Before wallet service startup | Unique vault encryption secret; never use the built-in fallback |
 | `OPENROUTER_API_KEY` | Optional | OpenRouter fallback |
 | `XAI_API_KEY` | Optional | xAI/Grok for vision, image gen, web search |
 | `OLLAMA_MODEL` | Optional | Ollama model name for direct Ollama provider |

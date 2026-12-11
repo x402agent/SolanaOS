@@ -1,0 +1,211 @@
+{
+  "schema": "solanaos.lean-catalog.v1",
+  "status": "research-preview",
+  "execution": "disabled",
+  "items": [
+    {
+      "kind": "agent",
+      "id": "lean-fleet",
+      "source": {
+        "repo": "themusebook/clawd-agents",
+        "revision": "14bbf6d0a8311edfb52c4d0b2ad7d678915b2d53",
+        "path": "docs/lean-fleet.json"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "agent_catalog",
+      "id": "clawd-agents",
+      "source": {
+        "repo": "themusebook/clawd-agents",
+        "revision": "14bbf6d0a8311edfb52c4d0b2ad7d678915b2d53",
+        "path": "agents-catalog.json"
+      },
+      "status": "not_assessed",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "skill",
+      "id": "lean-proof-verification",
+      "source": {
+        "repo": "Solizardking/skillhub-main",
+        "revision": "18a433a9cee590367742545f5e59f11924469dda",
+        "path": "skills/solana/lean-proof-verification/SKILL.md"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "skill",
+      "id": "lean-verified-coding",
+      "source": {
+        "repo": "Solizardking/skillhub-main",
+        "revision": "18a433a9cee590367742545f5e59f11924469dda",
+        "path": "skills/solana/lean-verified-coding/SKILL.md"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "skill",
+      "id": "lean-paper-trading",
+      "source": {
+        "repo": "Solizardking/skillhub-main",
+        "revision": "18a433a9cee590367742545f5e59f11924469dda",
+        "path": "skills/solana/lean-paper-trading/SKILL.md"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "skill",
+      "id": "lean-onchain-attestation",
+      "source": {
+        "repo": "Solizardking/skillhub-main",
+        "revision": "18a433a9cee590367742545f5e59f11924469dda",
+        "path": "skills/solana/lean-onchain-attestation/SKILL.md"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "tool",
+      "id": "lean-witness",
+      "source": {
+        "repo": "Solizardking/solana-clawd",
+        "revision": "dc748b4f4d8a7adc846b95592845746c0777b687",
+        "path": "agents/lean-agents/witness.mjs"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "action",
+      "id": "lean-intent-receipt",
+      "source": {
+        "repo": "Solizardking/solana-clawd",
+        "revision": "dc748b4f4d8a7adc846b95592845746c0777b687",
+        "path": "agents/lean-agents/onchain-receipts.mjs"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "program",
+      "id": "lean-receipt-registry",
+      "source": {
+        "repo": "Solizardking/solana-clawd",
+        "revision": "dc748b4f4d8a7adc846b95592845746c0777b687",
+        "path": "programs/lean-receipt-registry"
+      },
+      "status": "candidate",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "client",
+      "id": "lean-solana-client",
+      "source": {
+        "repo": "Solizardking/lean-solana-client",
+        "revision": "dc82b60a710b526149e30c15700395b691126ae9",
+        "path": ""
+      },
+      "status": "research",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "tool",
+      "id": "lean-guardian",
+      "source": {
+        "repo": "Solizardking/OpenClawd-agent-kit",
+        "revision": null,
+        "path": "crates/kit-core/src/guardian.rs"
+      },
+      "status": "lockdown",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "agent",
+      "id": "son-of-anton",
+      "source": {
+        "repo": "Solizardking/aristotle-agent",
+        "revision": null,
+        "path": "ARISTOTLE.md"
+      },
+      "status": "not_assessed",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "mcp",
+      "id": "lean-client-mcp",
+      "source": {
+        "repo": "Solizardking/lean-solana-client",
+        "revision": "dc82b60a710b526149e30c15700395b691126ae9",
+        "path": "mcp"
+      },
+      "status": "not_assessed",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "server",
+      "id": "son-of-anton-api",
+      "source": {
+        "repo": "Solizardking/aristotle-agent",
+        "revision": null,
+        "path": "aristotle_api"
+      },
+      "status": "not_assessed",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    },
+    {
+      "kind": "model_catalog",
+      "id": "clawd-model-kit",
+      "source": {
+        "repo": "Solizardking/solana-clawd",
+        "revision": "dc748b4f4d8a7adc846b95592845746c0777b687",
+        "path": "ai-training"
+      },
+      "status": "not_assessed",
+      "proof": "not_checked",
+      "attestation": "not_submitted",
+      "authorizes_execution": false
+    }
+  ],
+  "reservedKinds": [
+    "model",
+    "dataset",
+    "proof",
+    "policy",
+    "build",
+    "state_evidence"
+  ],
+  "note": "Catalog entries are references, not certifications. Null revision requires pinning before evidence admission. No runtime execution or proof verification."
+}

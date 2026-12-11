@@ -144,6 +144,14 @@ func gatewayListenHost(runtime gatewayRuntimeConfig, publicFlag bool) (string, e
 
 func gatewayAccessMiddleware(runtime gatewayRuntimeConfig, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/health" && (r.Method == http.MethodGet || r.Method == http.MethodHead) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusOK)
+			if r.Method == http.MethodGet {
+				_, _ = w.Write([]byte(`{"status":"healthy","service":"solanaos-web"}`))
+			}
+			return
+		}
 		switch r.URL.Path {
 		case "/__gateway_auth/login":
 			handleGatewayLogin(runtime, w, r)
