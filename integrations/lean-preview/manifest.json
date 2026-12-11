@@ -29,6 +29,10 @@
     {
       "name": "SkillHub",
       "url": "https://github.com/Solizardking/skillhub-main/pull/11"
+    },
+    {
+      "name": "Clawd Agents",
+      "url": "https://github.com/themusebook/clawd-agents/pull/11"
     }
   ],
   "skills": [
@@ -60,5 +64,9 @@
       "anchor": "not_submitted",
       "url": "https://github.com/Solizardking/skillhub-main/blob/feat/lean-onchain-integration/skills/solana/lean-onchain-attestation/SKILL.md"
     }
-  ]
+  ],
+  "catalog": {
+    "path": "/api/lean/catalog",
+    "schema": "solanaos.lean-catalog.v1"
+  }
 }
