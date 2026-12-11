@@ -135,6 +135,18 @@ build-agent-wallet:
 	@echo "✓ $(BIN_AGENT_WALLET) built"
 	@ls -lh $(BIN_AGENT_WALLET)
 
+# Native Lean service, kept alongside the Go binary for compatibility testing.
+LAKE ?= lake
+.PHONY: build-control-api-lean test-control-api-lean
+build-control-api-lean:
+	cd lean/services && $(LAKE) build
+	@mkdir -p $(BUILD_DIR)
+	cp lean/services/.lake/build/bin/solanaos-control-api $(BUILD_DIR)/solanaos-control-api-lean
+
+test-control-api-lean: build-control-api-lean build-control-api
+	python3 lean/services/tests/control_api.py
+	python3 lean/services/tests/upstream.py
+
 start-agent-wallet: build-agent-wallet
 	@echo "🔑 Starting Agent Wallet (port $${WALLET_API_PORT:-8421})..."
 	@[ -f .env ] && set -a && . ./.env && set +a; \

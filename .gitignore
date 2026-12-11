@@ -1,4 +1,5 @@
 # ── Build artifacts ───────────────────────────────────────────────────
+skills/qedgen/lean_solana/.lake/
 build/
 dist/
 pkg/nanobot/ui/assets/

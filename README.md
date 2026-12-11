@@ -19,7 +19,32 @@ SolanaClawd.com
 
 Autonomous local-first runtime for Solana trading, research, wallets, automation, agent memory, Seeker/mobile control, and hardware-aware workflows.
 
-**Pure Go · <10MB binary · Telegram-native · Seeker-ready · Solana developer tooling included**
+**Go runtime · Native Lean service migration · Telegram-native · Seeker-ready · Solana developer tooling included**
+
+### Lean rewrite in progress
+
+The repository-wide Lean rewrite has started alongside the existing runtime.
+The current increment covers routing, command registration and 52 builtin
+definitions, token/state/tool-policy logic, Percolator risk calculations, and
+modeled sBPF execution. A native Lean control API now serves the original HTTP
+routes, including chat, threads, staged intents and provider adapters. The Go
+daemon and web/native interfaces remain active;
+this is not yet a complete Lean replacement.
+
+See [Lean setup, smoke tests, and migration coverage](lean/README.md) for pinned
+toolchains, the `lean-svm`, `lean-prover`, and `lean-solana-client` integrations,
+and the remaining work. With the documented prerequisites installed, run from
+the repository root:
+
+```sh
+python3 lean/smoke.py
+```
+
+This builds the Lean executables and checks regression behavior, Go/Rust
+comparisons, all migrated CLI commands, proof audits, and inventory consistency.
+Logs and the pass/fail report are saved under `lean/.lake/smoke/`. Independent
+upstream compiler builds are opt-in with `--upstream`; their status is separate
+from the SolanaOS runtime migration.
 
 <p>
   <a href="https://github.com/x402agent/SolanaOS"><img src="https://img.shields.io/badge/GitHub-SolanaOS-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repo"></a>
@@ -37,6 +62,7 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 
 <p>
   <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/Lean-4.15%20%2B%204.36-4B5563?style=flat" alt="Lean">
   <img src="https://img.shields.io/badge/Solana-Seeker%20%2B%20Mobile-9945FF?style=flat&logo=solana&logoColor=white" alt="Solana">
   <img src="https://img.shields.io/badge/SolanaTracker-RPC%20%2B%20Datastream-00D1FF?style=flat" alt="SolanaTracker">
   <img src="https://img.shields.io/badge/OpenRouter-Mimo%20%2B%20Omni-7C3AED?style=flat" alt="OpenRouter">
@@ -46,6 +72,7 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
   <img src="https://img.shields.io/badge/x402-Payment%20Protocol-FF6B35?style=flat" alt="x402">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="License">
   <a href="https://github.com/x402agent/SolanaOS/actions/workflows/ci.yml"><img src="https://github.com/x402agent/SolanaOS/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/x402agent/SolanaOS/actions/workflows/lean.yml"><img src="https://github.com/x402agent/SolanaOS/actions/workflows/lean.yml/badge.svg" alt="Lean migration"></a>
 </p>
 
 <p>
@@ -72,6 +99,27 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 </p>
 
 </div>
+
+## Native Lean control API
+
+Install the [Lean prerequisites](lean/README.md#prerequisites), then from the
+repository root:
+
+```sh
+make build-control-api-lean
+./build/solanaos-control-api-lean -addr 127.0.0.1:18789
+```
+
+The Lean service uses the same route names and OpenRouter environment variables
+as the Go control API. This service keeps state in memory and stages trade
+intents; it does not sign or broadcast transactions. It uses `curl` for outbound
+HTTPS. See [service coverage, differences and tests](lean/services/README.md).
+To compare it with the Go reference and run the local provider fixtures:
+
+```sh
+make test-control-api-lean
+python3 lean/smoke.py --services
+```
 
 ## One-Shot Start
 
@@ -152,6 +200,10 @@ TELEGRAM_BOT_TOKEN=...            # optional — Telegram control surface
 | File | What it covers |
 | --- | --- |
 | [DAEMON.md](DAEMON.md) | Full daemon architecture, subsystem table, all 55 packages, hardware layer, OODA loop internals |
+| [lean/README.md](lean/README.md) | Lean 4.15 migration modules, Percolator/sBPF models, differential checks, pinned integrations, 6-stage roadmap |
+| [lean/services/README.md](lean/services/README.md) | Native Lean 4.36 control API (`solanaos-control-api-lean`), 21 HTTP routes, compatibility tests and limits |
+| [formal/risk-gate/README.md](formal/risk-gate/README.md) | Go ↔ Rust ↔ Lean 4.36 risk-gate parity (20,000 vectors) and exposure-bound theorems for Aster `PerpTrader` |
+| [clawdbot/README.md](clawdbot/README.md) | Standalone Clawd Bot Go runtime module (`clawdbot`, `clawdbot-tui`) imported from `clawdb0t` |
 | [SKILL.md](SKILL.md) | Complete agent skill file — give this to any AI to install and operate SolanaOS in one shot |
 | [SOUL.md](SOUL.md) | Agent identity, trading philosophy, memory model, KNOWN/LEARNED/INFERRED epistemology |
 | [STRATEGY.md](STRATEGY.md) | Multi-venue trading strategy: Solana meme spot, Hyperliquid perps, Aster perps, OODA flow, confidence model |
@@ -199,6 +251,8 @@ This README is the GitHub front door. Use it to install, explore the live surfac
 | give agents their own wallets | `solanaos wallet-api` — one-shot vault + API + MCP server for Solana + EVM; AES-256 local dev + trade signing keys auto-generated on first run |
 | register agents on-chain with ACP | `node acp_registry/generate.mjs` — interactive 8004 agent.json builder |
 | connect research, execution, and memory | SolanaTracker, Jupiter, Hyperliquid, Aster, Honcho, x402 |
+| verify routing, risk, and control logic in Lean | `lean/` (Lean 4.15 core + Lean 4.36 native control API) and `formal/risk-gate/` (Go ↔ Rust ↔ Lean parity) |
+| run a standalone Musebook/Clawd CLI | `clawdbot/` — independent Go module with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps |
 
 ## Solana God Mode
 
@@ -551,6 +605,9 @@ Local Operator Machine
      │    ├── Control console UI
      │    ├── Setup code generation (QR)
      │    └── Proxies to gateway + control API
+     ├── Control API (port 18789, Go or native Lean `solanaos-control-api-lean`)
+     │    ├── 21 control routes (health, status, threads, chat, trade quote/stage, pumpfun, tokenmill, vision)
+     │    └── OpenRouter + Jupiter adapters, in-memory staged intents
      ├── MawdAxe (port 8420)
      │    ├── BitAxe fleet OODA loop
      │    ├── REST API + SSE live stream
@@ -588,7 +645,7 @@ This monorepo contains product code, client apps, deployment config, registry me
 | `.agents/` | Local agent workflow config used by Codex-style development in this repo. |
 | `.agents/skills/` | Repo-local installed skill definitions used by the agent tooling layer. |
 | `.github/` | GitHub repo config, ownership, and CI/CD automation. |
-| `.github/workflows/` | Actions workflows including npm release, TruffleHog secret scanning, protected paths, and launch-readiness verification. |
+| `.github/workflows/` | Actions workflows including Lean migration, npm release, TruffleHog secret scanning, protected paths, and launch-readiness verification. |
 | `.gocache-local/` | Local Go build cache for isolated or sandboxed builds and tests. Not product source. |
 | `.gomodcache-local/` | Local Go module cache for isolated dependency downloads. Not product source. |
 | `.netlify/` | Local Netlify runtime/build state used during Netlify-oriented frontend work. |
@@ -603,17 +660,20 @@ This monorepo contains product code, client apps, deployment config, registry me
 | `apps/dapp-publishing-main/` | Dapp publishing workspace/vendor subtree used by related ecosystem tooling. |
 | `chrome-extension/` | Chrome extension popup/background code, icons, manifest, and UI assets. |
 | `Claw3D-main/` | SolanaOS Office — 3D retro workspace adapted from Claw3D, deployed to office.solanaos.net. Birdeye market terminal, agent chat, skills marketplace. |
+| `clawdbot/` | Standalone Clawd Bot Go module (`clawdbot`, `clawdbot-tui`) with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps, and `zero` surface. |
 | `cmd/` | Go binary entrypoints such as `solanaos`, gateway API, control API, and TUI programs. |
 | `docs/` | Deployment docs, hardware docs, reference material, examples, release notes, and protocol guides. |
+| `formal/` | Formal companion checks, including `formal/risk-gate/` (Go ↔ Rust ↔ Lean 4.36 parity and exposure-bound proofs). |
 | `internal/` | Internal Go-only packages that are not meant to be imported outside this module. |
+| `lean/` | Repository-wide Lean migration: Lean 4.15 foundational modules/proofs (`SolanaOS/`), differential tests, migration inventory, pinned integrations, and Lean 4.36 native control API (`lean/services/`). |
 | `mawdbot-bitaxe/` | Standalone BitAxe service/dashboard with its own Go module, Dockerfiles, migrations, and web UI. |
 | `nanohub/` | Public web product: launch page, mobile dapp page, dashboard, registry, pairing flow, and Netlify/Convex app. |
 | `node_modules/` | Root JavaScript dependency install tree. Generated locally. Not canonical source. |
 | `npm/` | npm package workspaces such as `solanaos`, installers, and compatibility aliases. |
 | `pkg/` | Core Go library surface: runtime, gateway, Solana, trading, memory, control API, voice, hardware, x402, and integrations. |
 | `scripts/` | Build, packaging, deployment, install, and helper scripts across the monorepo. |
-| `skills/` | Bundled publishable `SKILL.md` packages surfaced through NanoHub and agent workflows. |
-| `src/` | Shared TypeScript utilities, schemas, and agent-facing code outside the `nanohub` app itself. |
+| `skills/` | Bundled publishable `SKILL.md` packages (including `qedgen/` and `solana-formal-verification/`) surfaced through NanoHub and agent workflows. |
+| `src/` | Shared TypeScript utilities (`src/shared/text/reasoning-tags.ts`), schemas, and agent-facing code outside the `nanohub` app itself. |
 | `ui/` | SolanaOS Control UI — Lit + Vite browser panel embedded into the Go binary via `//go:embed`. Chat, status, config, debug, cron, sessions, skills, channels, logs. |
 
 ### What to read first
@@ -638,8 +698,10 @@ This monorepo contains product code, client apps, deployment config, registry me
 13. `solana-claude/` — open-source TypeScript MCP agent framework (Claude Code architecture ported to Solana).
 14. `mcp-server/` — SolanaOS MCP server exposing all tools to Claude Desktop, Cursor, VS Code.
 15. `skills/` — 80+ agent skill bundles (`SKILL.md` format); `acp_registry/` for on-chain agent registration.
-16. `nanohub/` — public web surfaces, Netlify deployment, mobile dapp page, and Seeker pairing funnel.
-17. `apps/android/`, `apps/macos/`, and `chrome-extension/` — user-facing client apps.
+16. `lean/` & `formal/risk-gate/` — Lean 4.15 core ports, Lean 4.36 native control API (`lean/services/`), differential parity suites, and formal verification harnesses.
+17. `clawdbot/` — standalone Clawd Bot Go runtime module (`cmd/clawdbot`, `cmd/clawdbot-tui`).
+18. `nanohub/` — public web surfaces, Netlify deployment, mobile dapp page, and Seeker pairing funnel.
+19. `apps/android/`, `apps/macos/`, and `chrome-extension/` — user-facing client apps.
 
 ## Public Links
 
@@ -893,6 +955,9 @@ Ask about any token in plain English and get live data:
 | Payments | x402 paywall and facilitator proxy |
 | Hardware | Arduino Modulino LEDs, buzzer, buttons, knob, IMU, thermo, ToF |
 | Security | TruffleHog scanning, secret redaction, auth gate on Hub |
+| Lean Migration | Lean 4.15 core ports (`Routing`, `Auth`, `State`, `Commands`, `ToolPolicy`, `Percolator`, `SBPFModel`) + Lean 4.36 native Control API (21 HTTP routes) |
+| Formal Verification | Kernel-checked theorems via pinned `lean-prover`, 512 Go/Lean routing vectors, 713 Rust/Lean Percolator vectors, 20,000 Go/Rust/Lean risk-gate vectors |
+| Clawd Bot Runtime | Standalone `clawdbot/` Go module (`clawdbot`, `clawdbot-tui`) with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps |
 
 ## Quick Start
 
@@ -924,14 +989,16 @@ Compatibility npm packages still exist:
 
 ```bash
 git clone https://github.com/x402agent/SolanaOS.git
-cd solanaos
+cd SolanaOS
 cp .env.example .env              # fill in keys (see Minimum useful .env below)
 
 # Build everything
 make build                        # solanaos binary (UI embed + Go)
 make build-agent-wallet           # agent-wallet binary (port 8421)
 make build-gateway-api            # standalone gateway-api binary (port 18790)
-make build-mcp                    # solanaos-mcp TypeScript server (port 3001)
+# Package-local install avoids the duplicate solanaos-cli workspace names.
+npm ci --prefix mcp-server --workspaces=false
+npm run build --prefix mcp-server --workspaces=false  # MCP server (port 3001)
 
 # Start all services in one shot
 bash start.sh                     # agent-wallet → daemon → mcp
@@ -2026,6 +2093,68 @@ Worker name: `pumpfun-mcp-server` — cron: `*/15 * * * *`
 
 ---
 
+## Lean Migration & Formal Verification
+
+SolanaOS includes an incremental Lean 4 migration alongside the active Go, TypeScript, Rust, and Swift runtime. Full setup instructions, explicit limits, and the 6-stage migration plan are in [lean/README.md](lean/README.md).
+
+### Core Lean 4.15 Modules (`lean/SolanaOS/`)
+
+| Module | Source Reference | Coverage & Verification |
+| --- | --- | --- |
+| `Routing.lean` | `pkg/routing/routing.go` | Full exported session-key & router operations; channel-preservation & fallback proofs; 512-case Go differential suite (`tests/parity.py`) |
+| `Auth.lean` | `pkg/auth/auth.go` | Immutable token store and expiry-boundary proofs (clock/OAuth/persistence pending) |
+| `State.lean` | `pkg/state/state.go` | JSON state updates and atomic temp-file rename load/save (single-writer only) |
+| `Commands.lean` | `pkg/commands/commands.go` | Registry lookup, alias collisions, deterministic listing, and all 52 builtin definitions (`tests/cli.py`) |
+| `ToolPolicy.lean` | `src/agents/tool-policy-shared.ts` | ECMAScript trim, default/custom group expansion, and allow/deny/ask precedence proofs |
+| `Percolator.lean`, `Percolator/Risk.lean` | `skills/qedgen/examples/rust/percolator/` | Checked `U256` floor/ceil mul-div + read-only risk subset (haircut, PnL, equity, margins, conservation, bilateral OI, side gating); 713 Rust/Lean cases × 14 outputs (`tests/percolator.py`) |
+| `SBPFModel.lean` | `skills/qedgen/lean_solana/` | Fuel-bounded sBPF execution wrapper with explicit exhaustion and halted-machine stability proofs |
+
+Four Lake targets are built in `lean/` (`lean/lakefile.lean`): `solanaosLean` (CLI: `commands`, `route`, `state-read`, `state-set-channel`, `state-set-chat`, `sbpf-demo`), `tests` (36 regression checks), `parity`, and `riskOracle`.
+
+### Native Lean 4.36 Control API (`lean/services/`)
+
+A standalone Lean 4.36 HTTP server (`ControlApi/Core.lean`, `ControlApi/Actions.lean`, `Main.lean`) implements all 21 `cmd/solanaos-control-api` / `pkg/controlapi` route registrations without embedding Go:
+
+```bash
+make build-control-api-lean     # -> ./build/solanaos-control-api-lean
+make test-control-api-lean      # 58 Go/Lean HTTP comparisons + local OpenRouter/Jupiter fixtures + 60 concurrent writes
+```
+
+See [lean/services/README.md](lean/services/README.md) for route tables, environment variables, and known compatibility limits.
+
+### Pinned Integrations & Smoke Runner
+
+`lean/integrations.lock.json` pins three upstream companion repositories managed by `lean/integrations.py`:
+
+| Integration | Purpose | Status |
+| --- | --- | --- |
+| `lean-prover` | Kernel/axiom audit of all 8 `SolanaOS/*.lean` modules (`python3 lean/integrations.py verify`) | Passes without `sorry`/holes |
+| `lean-solana-client` | Lean 4.36 client & native backend (`python3 lean/integrations.py client` builds `lsc`) | `lsc` builds cleanly |
+| `lean-svm` | Lean 4.36 Lean-to-sBPF compiler (`python3 lean/integrations.py svm`) | Counter ELF proof compilation remains memory-constrained / unvalidated |
+
+Run the end-to-end smoke runner and migration coverage check from the repo root:
+
+```bash
+python3 lean/smoke.py            # core build, CLI, regression, Go/Rust parity, proof audits, inventory --check
+python3 lean/smoke.py --services # also builds/tests native Lean Control API against build/solanaos-control-api
+python3 lean/inventory.py --check
+```
+
+### Formal Risk Gate (`formal/risk-gate/`)
+
+A standalone Go ↔ Rust ↔ Lean 4.36 differential suite and formal model for Aster `PerpTrader` (`pkg/aster/trader.go` `preTradeGate`, `sizePosition`, `resolveLeverage`). `formal/risk-gate/lean/RiskGate.lean` proves `accepted_exposure_bounded`, `accepted_gates`, and `zero_balance_rejected` without `sorry`, checked against 20,000 Go-generated vectors (`TestWriteParityVectors`). See [formal/risk-gate/README.md](formal/risk-gate/README.md).
+
+### 6-Stage Migration Roadmap
+
+1. **Stage 1 — Deterministic foundations** *(started)*: routing, auth policy, state, commands, tool policy.
+2. **Stage 2 — Percolator**: full engine, collateral, positions, fees, funding, liquidation, ADL, settlement.
+3. **Stage 3 — Client boundary**: `pkg/solana`, `blockchain`, `onchain`, `x402`, `storage` via `lean-solana-client`.
+4. **Stage 4 — On-chain compilation**: pure Percolator transitions via `lean-svm` + LiteSVM verification.
+5. **Stage 5 — Runtime services** *(started with `lean/services/` Control API)*: agent loop, LLM providers, gateway, channels, daemon, trading.
+6. **Stage 6 — Surfaces & distribution**: `src`, `ui`, `web`, `mcp-server`, workers, extensions, bots, installers, WatchApp, CI/release.
+
+---
+
 ## Clawd Bot Runtime (`clawdbot/`)
 
 The Clawd Bot Go runtime (🦞 Clawd mascot, Musebook provider) lives in
@@ -2223,11 +2352,33 @@ Hosted:
 ### Local build
 
 ```bash
-make build    # builds UI (cd ui && npm ci && npx vite build) then Go binary with //go:embed
-make test
+make build                  # builds UI + Go solanaos binary with //go:embed
+make build-agent-wallet     # agent-wallet binary (port 8421)
+make build-gateway-api      # standalone gateway-api binary (port 18790)
+make build-control-api      # Go control API binary (port 18789)
+make test                   # Go race test suite (requires sqlite3 with FTS5 for pkg/learning)
+
+# Control UI & MCP server (package-local install avoids duplicate solanaos-cli workspace names)
+npm ci --prefix ui --workspaces=false && npm run build --prefix ui --workspaces=false
+npm ci --prefix mcp-server --workspaces=false && npm run build --prefix mcp-server --workspaces=false
+
+# Lean migration & native Control API (requires elan + Lean toolchains + Rust 1.100.1)
+python3 lean/smoke.py
+make build-control-api-lean
+make test-control-api-lean
+python3 lean/smoke.py --services
+
+# Formal risk gate parity (Go <-> Rust <-> Lean)
+SOLANAOS_PARITY_VECTORS=$PWD/formal/risk-gate/vectors.csv go test ./pkg/aster -run TestWriteParityVectors
+(cd formal/risk-gate/rust && cargo test)
+(cd formal/risk-gate/lean && lean RiskGate.lean && lean --run RiskGate.lean ../vectors.csv)
+
+# Standalone Clawd Bot Go module
+make clawdbot-build
+make clawdbot-test
 ```
 
-`make build` now runs the UI build step first (Vite production build in `ui/`), then compiles the Go binary which embeds the UI dist output. CI workflows also build the UI before the Go binary. A cross-platform release workflow triggers on tags. Dependabot is configured for gomod, npm, docker, and github-actions.
+`make build` runs the UI build step first (Vite production build in `ui/`), then compiles the Go binary which embeds the UI dist output. Note that `src/shared/text/reasoning-tags.ts` provides `stripReasoningTagsFromText` required by `ui/src/ui/format.ts`. CI workflows run both `.github/workflows/ci.yml` and `.github/workflows/lean.yml`. A cross-platform release workflow triggers on tags, and Dependabot is configured for gomod, npm, docker, and github-actions.
 
 ### Common targets
 
@@ -2316,7 +2467,20 @@ solanaos/
 │   ├── agent.example.json     # reference ACP config
 │   └── generate.mjs           # interactive agent.json builder
 │
-├── skills/                    # bundled SKILL.md files for agent context
+├── lean/                      # incremental Lean 4 rewrite & verification
+│   ├── SolanaOS/              # Lean 4.15 modules (Routing, Auth, State, Commands, ToolPolicy, Percolator, SBPFModel)
+│   ├── services/              # Lean 4.36 native Control API (21 HTTP routes + Go/fixture tests)
+│   ├── tests/                 # Go/Rust differential checks (parity.py, cli.py, percolator.py, risk_oracle.rs)
+│   ├── smoke.py               # unified smoke runner & report generator
+│   ├── inventory.py           # tracked-file migration inventory checker
+│   └── integrations.py        # pinned lean-svm, lean-prover, lean-solana-client runner
+│
+├── formal/                    # standalone formal verification companions
+│   └── risk-gate/             # Go <-> Rust <-> Lean 4.36 risk-gate parity (20k vectors + theorems)
+│
+├── clawdbot/                  # standalone Clawd Bot Go module (cmd/clawdbot, cmd/clawdbot-tui)
+│
+├── skills/                    # bundled SKILL.md files (including qedgen/ & solana-formal-verification/)
 ├── bots/                      # standalone trading bots (pump.fun sniper + AI)
 ├── mawdbot-bitaxe/            # MawdAxe BitAxe ASIC miner agent (own Makefile)
 ├── g0dm0d3-main/              # God Mode source (Rust/Python ML components)
@@ -2326,7 +2490,7 @@ solanaos/
 │
 ├── ui/                        # Lit + Vite Control UI (//go:embed into binary)
 ├── web/                       # web backend + frontend (optional solanaos-web)
-├── src/                       # TypeScript shared sources (workers / web)
+├── src/                       # TypeScript shared sources (including src/shared/text/reasoning-tags.ts)
 │
 ├── db/                        # database schema (index.ts, schema.ts)
 ├── internal/                  # Go internal packages (hal)
@@ -2345,6 +2509,7 @@ solanaos/
 | solanaos-mcp | 3001 (HTTP) or stdio | auto-started by `start.sh`; standalone: `make start-mcp` |
 | gateway-api | 18790 | built into daemon; standalone: `./build/gateway-api` |
 | control-api | 18789 | `make run-control-api` |
+| solanaos-control-api-lean | 18789 | `make build-control-api-lean && ./build/solanaos-control-api-lean -addr 127.0.0.1:18789` |
 
 Notes:
 

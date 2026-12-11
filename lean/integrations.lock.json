@@ -1,0 +1,17 @@
+{
+  "lean-svm": {
+    "url": "https://github.com/Solizardking/lean-svm.git",
+    "revision": "d1a0bb61e6bb3939d0a8713cf01fa96dbb3a84a9",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "lean-prover": {
+    "url": "https://github.com/Solizardking/lean-prover.git",
+    "revision": "00f5a9f7df13d57b016d4cd88776fd12b7025d32",
+    "toolchain": null
+  },
+  "lean-solana-client": {
+    "url": "https://github.com/Solizardking/lean-solana-client.git",
+    "revision": "719b8dad10780fc28ab2c2e7e060179e31fd658f",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  }
+}
