@@ -1,0 +1,64 @@
+{
+  "schema": "solanaos.lean-integration.v1",
+  "status": "research-preview",
+  "execution": "disabled",
+  "tracing": false,
+  "chain": {
+    "registry": "not_deployed",
+    "proof_verification": "pending",
+    "account_inclusion": "pending",
+    "finality": "pending"
+  },
+  "repositories": [
+    {
+      "name": "Solana Clawd",
+      "url": "https://github.com/Solizardking/solana-clawd/pull/71"
+    },
+    {
+      "name": "Agent Kit Guardian",
+      "url": "https://github.com/Solizardking/OpenClawd-agent-kit/pull/4"
+    },
+    {
+      "name": "Son of Anton",
+      "url": "https://github.com/Solizardking/aristotle-agent"
+    },
+    {
+      "name": "Lean Solana Client",
+      "url": "https://github.com/Solizardking/lean-solana-client"
+    },
+    {
+      "name": "SkillHub",
+      "url": "https://github.com/Solizardking/skillhub-main/pull/11"
+    }
+  ],
+  "skills": [
+    {
+      "id": "lean-proof-verification",
+      "status": "candidate",
+      "proof": "not_checked",
+      "anchor": "not_submitted",
+      "url": "https://github.com/Solizardking/skillhub-main/blob/feat/lean-onchain-integration/skills/solana/lean-proof-verification/SKILL.md"
+    },
+    {
+      "id": "lean-verified-coding",
+      "status": "candidate",
+      "proof": "not_checked",
+      "anchor": "not_submitted",
+      "url": "https://github.com/Solizardking/skillhub-main/blob/feat/lean-onchain-integration/skills/solana/lean-verified-coding/SKILL.md"
+    },
+    {
+      "id": "lean-paper-trading",
+      "status": "candidate",
+      "proof": "not_checked",
+      "anchor": "not_submitted",
+      "url": "https://github.com/Solizardking/skillhub-main/blob/feat/lean-onchain-integration/skills/solana/lean-paper-trading/SKILL.md"
+    },
+    {
+      "id": "lean-onchain-attestation",
+      "status": "candidate",
+      "proof": "not_checked",
+      "anchor": "not_submitted",
+      "url": "https://github.com/Solizardking/skillhub-main/blob/feat/lean-onchain-integration/skills/solana/lean-onchain-attestation/SKILL.md"
+    }
+  ]
+}
