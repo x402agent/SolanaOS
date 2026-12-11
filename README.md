@@ -73,6 +73,10 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 
 </div>
 
+## LEAN Agents and On-chain Skills
+
+[Read-only LEAN integration preview](integrations/lean-preview/README.md) connects the research roadmap for OpenClawd Agent Kit, Son of Anton, Lean Solana Client, Witness receipts and public SkillHub workflows. No formal verification or on-chain deployment is claimed. The preview is isolated from the autonomous daemon and wallet.
+
 ## One-Shot Start
 
 Get everything running locally — Go daemon, gateway, both MCP servers — in one command.
