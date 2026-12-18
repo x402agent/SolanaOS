@@ -3,7 +3,7 @@
   "scope": "entire repository, including bundled implementations and user interfaces",
   "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
   "counts": {
-    "pending": 872,
+    "pending": 876,
     "native-service-port-with-limits": 18,
     "partial-pure-logic": 1,
     "partial-registry-and-metadata": 1,
@@ -1206,6 +1206,26 @@
     },
     {
       "source": "deploy/package.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/solanaos-render/public/health.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/solanaos-render/public/index.html",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/solanaos-render/public/style.css",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "deploy/solanaos-render/start.sh",
       "status": "pending",
       "replacement": null
     },
