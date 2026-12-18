@@ -31,6 +31,16 @@ routes, including chat, threads, staged intents and provider adapters. The Go
 daemon and web/native interfaces remain active;
 this is not yet a complete Lean replacement.
 
+**December 18 milestone:** The Lean CLI, regression and parity checks passed
+on macOS after rebuilding with Apple's linker; the generated inventory passed
+after refresh. The native Lean control API matched the Go reference in **58/58
+HTTP cases**. The pinned lean-svm build produced a **1,264-byte sBPF v3 Counter
+ELF** with lowering, optimization and refinement certificates, and the pinned
+Lean Solana Client `lsc` build passed.
+
+These are local checks, not certification of the full SolanaOS runtime,
+validator readiness, or evidence of an on-chain deployment.
+
 See [Lean setup, smoke tests, and migration coverage](lean/README.md) for pinned
 toolchains, the `lean-svm`, `lean-prover`, and `lean-solana-client` integrations,
 and the remaining work. With the documented prerequisites installed, run from
@@ -2134,7 +2144,7 @@ See [lean/services/README.md](lean/services/README.md) for route tables, environ
 | --- | --- | --- |
 | `lean-prover` | Kernel/axiom audit of all 8 `SolanaOS/*.lean` modules (`python3 lean/integrations.py verify`) | Passes without `sorry`/holes |
 | `lean-solana-client` | Lean 4.36 client & native backend (`python3 lean/integrations.py client` builds `lsc`) | `lsc` builds cleanly |
-| `lean-svm` | Lean 4.36 Lean-to-sBPF compiler (`python3 lean/integrations.py svm`) | Counter ELF proof compilation remains memory-constrained / unvalidated |
+| `lean-svm` | Lean 4.36 Lean-to-sBPF compiler (`python3 lean/integrations.py svm`) | Local Counter fixture certified: 1,264-byte sBPF v3 ELF (Dec 18); not the SolanaOS runtime |
 
 Run the end-to-end smoke runner and migration coverage check from the repo root:
 
