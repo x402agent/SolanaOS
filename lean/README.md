@@ -49,12 +49,11 @@ The migration CLI also exposes `state-read`, `state-set-channel`, and
 for migration evaluation; updates atomically replace that path. `sbpf-demo`
 executes a two-instruction modeled program locally.
 
-Local validation: the core build, 36 regression checks, 512 routing differential
-cases and the pinned client `lsc` build passed. All eight foundational modules pass the
-pinned `lean-prover` audit without holes. The upstream `lean-svm` compiler build
-was stopped when its Falcon proof compilation consumed most of a 9.7 GiB
-machine's memory; the Counter ELF smoke test remains unvalidated. A successful
-client compiler build is not evidence of a fully operational validator.
+Local validation: the core build, 36 regression checks and 512 routing
+differential cases passed in the earlier validation run. All eight foundational
+modules pass the pinned `lean-prover` audit without holes. See the
+[December 18 macOS results](#december-18-2026-macos-milestone) for the
+latest observed CLI, API and pinned integration results.
 
 ## What has been ported
 
@@ -173,14 +172,29 @@ with `--go-binary /absolute/path`. Integration checkouts default to the ignored
 `.lake/integrations/` directory; `--cache /absolute/path` reuses existing pinned
 checkouts. Each step writes a log and exit status under `.lake/smoke/`; the final
 `report.json` is successful only if every selected step passes. Independent
-upstream compiler builds can be selected with `--upstream`; the resource-limited
-`lean-svm` build remains a known blocker and is not counted as a passing check.
+upstream compiler builds can be selected with `--upstream` and may be resource
+intensive. The December 18 results were collected as separate checks, not as
+one invocation of that combined command.
 
 The inventory checker now uses the recorded PR commit instead of relying on a
 local `pr-86` Git ref, so it works in a fresh clone. `python3 inventory.py --check`
 checks coverage metadata without modifying tracked files.
 
-## Smoke-test results (2026-12-08)
+## December 18, 2026 macOS milestone
+
+| Check | Observed result |
+|---|---|
+| Lean 4.15 CLI and tests | Help, routing, commands, sBPF model, regression, routing parity, CLI/state and risk parity passed after a clean rebuild with Apple's linker. |
+| Lean proof audits | The smoke audit passed; State had 9 audited theorems and ToolPolicy had 12, both with no proof holes and with documented assumptions. |
+| Generated migration inventory | Passed independently after regenerating the tracked inventory. |
+| Native Lean 4.36 control API | Local health endpoint responded; all 58 Go/Lean HTTP compatibility cases passed. |
+| Pinned lean-svm (`d1a0bb6`) | 172 build jobs passed. The 1,264-byte sBPF v3 Counter ELF received lowering, optimization and refinement certificates. |
+| Pinned Lean Solana Client (`719b8da`) | All 26 build jobs passed for the `lsc` integration. |
+
+The Counter is an upstream sample, not the SolanaOS runtime or Percolator
+engine. These checks neither replace the Go daemon nor attest deployed code.
+
+## Smoke-test results (2026-12-08, historical)
 
 | Check | Observed result |
 |---|---|
