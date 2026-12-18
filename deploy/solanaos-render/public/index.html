@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolanaOS · Render preview</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<p class="eyebrow">SOLANAOS / RENDER PREVIEW</p>
+<h1>Lean control API</h1>
+<p>This preview checks whether the backend is responding. It has no wallet connections, trading, or signing.</p>
+<form>
+<label for="api">Render backend URL</label>
+<input id="api" type="url" required placeholder="https://your-backend.onrender.com">
+<button>Check health</button>
+</form>
+<p id="result" role="status" aria-live="polite">Not checked yet.</p>
+<a href="https://github.com/x402agent/SolanaOS">SolanaOS source</a>
+</main>
+<script type="module" src="/health.mjs"></script>
+</html>
