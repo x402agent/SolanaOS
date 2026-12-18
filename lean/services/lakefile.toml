@@ -8,4 +8,3 @@ name = "ControlApi"
 [[lean_exe]]
 name = "solanaos-control-api"
 root = "Main"
-moreLinkArgs = ["-Wl,--strip-all"]

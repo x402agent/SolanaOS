@@ -3,7 +3,7 @@
   "scope": "entire repository, including bundled implementations and user interfaces",
   "note": "File accounting, not functional or proof coverage. Original runtime remains active.",
   "counts": {
-    "pending": 854,
+    "pending": 872,
     "native-service-port-with-limits": 18,
     "partial-pure-logic": 1,
     "partial-registry-and-metadata": 1,
@@ -1170,6 +1170,16 @@
       "replacement": null
     },
     {
+      "source": "cmd/research-evidence/main.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "cmd/research-evidence/main_test.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "cmd/solanaos-control-api/main.go",
       "status": "native-service-port-with-limits",
       "replacement": "lean/services/"
@@ -1291,6 +1301,46 @@
     },
     {
       "source": "install.sh",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-preview/lean-admission.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-preview/lean-admission.test.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-preview/server.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-proof-worker/SkillPolicy.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-proof-worker/check.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-proof-worker/hosted_check.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-proof-worker/serve.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "integrations/lean-proof-worker/test_hosted_check.py",
       "status": "pending",
       "replacement": null
     },
@@ -2706,6 +2756,11 @@
     },
     {
       "source": "scripts/release-npm.mjs",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "scripts/runtime.test.mjs",
       "status": "pending",
       "replacement": null
     },
@@ -4155,7 +4210,42 @@
       "replacement": null
     },
     {
+      "source": "verification/clawd-lean-loop/Kernel.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "verification/clawd-lean-loop/check_replay.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "verification/clawd-lean-loop/fixtures/Failing.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "verification/clawd-lean-loop/fixtures/Passing.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "verification/clawd-lean-loop/replay.py",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "verification/research/Policy.lean",
+      "status": "pending",
+      "replacement": null
+    },
+    {
       "source": "web/backend/gateway_access.go",
+      "status": "pending",
+      "replacement": null
+    },
+    {
+      "source": "web/backend/gateway_access_test.go",
       "status": "pending",
       "replacement": null
     },
