@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: solanaos-preview-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/solanaos-render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+  - type: web
+    name: solanaos-preview-ui
+    runtime: static
+    buildCommand: test -f deploy/solanaos-render/public/index.html
+    staticPublishPath: ./deploy/solanaos-render/public
+    autoDeployTrigger: "off"

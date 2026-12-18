@@ -1,0 +1,5 @@
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#101018;color:#f2edf9}
+main{max-width:38rem;margin:12vh auto;padding:0 1.25rem}h1{font-size:clamp(2rem,7vw,4rem);margin:.2em 0}
+.eyebrow{color:#ba8aff;font-family:monospace;letter-spacing:.12em}a,#result{color:#14f195}
+form{display:grid;gap:.6rem;margin:1.8rem 0}input,button{font:inherit;padding:.75rem;border-radius:.5rem;border:1px solid #80788c}
+button{background:#9945ff;color:#fff;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #14f195}
